@@ -228,7 +228,7 @@ class RequestNotificationsTest extends TestCase
         $course = Course::where('slug', 'paper-vine-basket-course')->firstOrFail();
 
         $this->actingAs($user)
-            ->post(route('courses.enroll', $course->slug))
+            ->post(route('courses.enroll', $course->slug), ['accept_license' => '1'])
             ->assertRedirect(route('account.courses'));
 
         $enrollment = CourseEnrollment::firstOrFail();
@@ -249,8 +249,8 @@ class RequestNotificationsTest extends TestCase
         $user = User::factory()->create(['role' => UserRole::Client]);
         $course = Course::where('slug', 'paper-vine-basket-course')->firstOrFail();
 
-        $this->actingAs($user)->post(route('courses.enroll', $course->slug));
-        $this->actingAs($user)->post(route('courses.enroll', $course->slug));
+        $this->actingAs($user)->post(route('courses.enroll', $course->slug), ['accept_license' => '1']);
+        $this->actingAs($user)->post(route('courses.enroll', $course->slug), ['accept_license' => '1']);
 
         $this->assertSame(1, CourseEnrollment::count());
         Mail::assertSentOnce(NewRequestNotificationMail::class);

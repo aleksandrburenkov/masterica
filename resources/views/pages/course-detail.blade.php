@@ -68,6 +68,17 @@
                             @else
                                 <form action="{{ route('courses.enroll', $course->slug) }}" method="post">
                                     @csrf
+                                    <div class="field">
+                                        <label class="checkbox">
+                                            <input type="checkbox" name="accept_license" value="1" required>
+                                            <span>
+                                                Я ознакомлен(а) и согласен(на) с
+                                                <a href="{{ route('legal.show', 'licenziya-na-onlajn-kurs') }}" target="_blank" rel="noopener">Лицензионным соглашением на онлайн-курс</a>
+                                                и <a href="{{ route('legal.show', 'personal') }}" target="_blank" rel="noopener">Публичной офертой</a>.
+                                            </span>
+                                        </label>
+                                        @error('accept_license')<div class="error-text">{{ $message }}</div>@enderror
+                                    </div>
                                     <button class="btn btn--block" type="submit">Получить доступ к курсу</button>
                                 </form>
                             @endif

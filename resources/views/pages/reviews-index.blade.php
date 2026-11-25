@@ -128,12 +128,13 @@
                             <input type="checkbox" name="consent_publish" value="1" required>
                             <span>
                                 Даю согласие на публикацию отзыва и использование моего имени, текста, фото- и видеоматериалов.
-                                <a href="{{ route('legal.show', 'offer') }}" target="_blank" rel="noopener">Подробнее</a>
+                                <a href="{{ route('legal.show', 'soglasie-na-publikaciyu-otzyva') }}" target="_blank" rel="noopener">Условия публикации</a>
                             </span>
                         </label>
                         <label class="checkbox" style="margin-top:8px">
                             <input type="checkbox" name="consent_marketing" value="1">
-                            <span>Согласен(на) получать новости и предложения студии (необязательно)</span>
+                            <span>Согласен(на) получать новости и предложения студии (необязательно).
+                                <a href="{{ route('legal.show', 'soglasie-na-rassylku') }}" target="_blank" rel="noopener">Условия</a></span>
                         </label>
                     </div>
                     <button class="btn btn--block" type="submit">Отправить на модерацию</button>

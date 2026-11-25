@@ -78,10 +78,16 @@ class LegalDocument extends Model
     /**
      * Семантическая подпись HTML без пробелов между тегами.
      * Нужна только для сравнения «до/после» при сохранении.
+     *
+     * RichEditor сериализует пункты списков как <li><p>текст</p></li> и
+     * убирает переносы строк. Такое форматирование не меняет смысл текста,
+     * поэтому при сравнении приводим пункты списков к одному виду.
      */
     private static function htmlSignature(string $html): string
     {
-        return preg_replace('/>\s+</u', '><', trim($html)) ?? trim($html);
+        $html = preg_replace('/<li>\s*<p>(.*?)<\/p>\s*<\/li>/su', '<li>$1</li>', trim($html)) ?? trim($html);
+
+        return preg_replace('/>\s+</u', '><', $html) ?? $html;
     }
 
     /**

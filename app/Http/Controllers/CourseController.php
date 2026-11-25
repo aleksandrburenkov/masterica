@@ -42,6 +42,12 @@ class CourseController extends Controller
         abort_unless($course->is_published, 404);
         $this->authorize('create', CourseEnrollment::class);
 
+        $request->validate([
+            'accept_license' => ['accepted'],
+        ], [
+            'accept_license.accepted' => 'Подтвердите согласие с Лицензионным соглашением и Публичной офертой.',
+        ]);
+
         $enrollment = $this->courses->enroll($request->user(), $course);
 
         return redirect()

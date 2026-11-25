@@ -36,7 +36,8 @@
                         </div>
                         <label class="checkbox" style="margin-bottom:14px">
                             <input type="checkbox" name="consent_marketing" value="1" @checked(old('consent_marketing', $user->consent_marketing))>
-                            <span>Согласен(на) получать новости и предложения студии (необязательно)</span>
+                            <span>Согласен(на) получать новости и предложения студии (необязательно).
+                                <a href="{{ route('legal.show', 'soglasie-na-rassylku') }}" target="_blank" rel="noopener">Условия</a></span>
                         </label>
                         <button class="btn" type="submit">Сохранить</button>
                     </form>
@@ -46,8 +47,9 @@
                         <p class="muted" style="font-size:15px">Мы собираем только минимум, необходимый для занятий, заказов и доступа к курсам. Аккаунт оформляет совершеннолетнее лицо; отдельный аккаунт ребёнка не создаётся.</p>
                         <div class="note-strip">
                             Данные обрабатываются в соответствии с
-                            <a href="{{ route('legal.show', 'politika-konfidencialnosti') }}" target="_blank" rel="noopener">Политикой конфиденциальности</a>
-                            и <a href="{{ route('legal.show', 'politika-konfidencialnosti') }}" target="_blank" rel="noopener">Согласием на обработку персональных данных</a>.
+                            <a href="{{ route('legal.show', 'politika-konfidencialnosti') }}" target="_blank" rel="noopener">Политикой конфиденциальности</a>.
+                            Согласие на получение новостей и рекламных сообщений можно отозвать в любое время — его условия изложены в
+                            <a href="{{ route('legal.show', 'soglasie-na-rassylku') }}" target="_blank" rel="noopener">Согласии на рассылку</a>.
                             Данные участников-несовершеннолетних обрабатываются исключительно в объёме, необходимом для оказания услуги, на основании согласия законного представителя.
                             Условия работы платформы — в <a href="{{ route('legal.show', 'offer') }}" target="_blank" rel="noopener">Пользовательском соглашении</a>.
                         </div>

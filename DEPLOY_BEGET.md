@@ -59,7 +59,7 @@ storage/              # структура + storage/app/public + storage/app/pr
 artisan
 composer.json
 composer.lock
-.env.example
+# .env.example — по желанию, только как шаблон; для работы сайта не нужен
 # при желании: подготовленный production-.env (не локальный .env как есть)
 ```
 

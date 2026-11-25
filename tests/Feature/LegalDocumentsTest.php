@@ -33,6 +33,9 @@ class LegalDocumentsTest extends TestCase
             'privacy_policy' => ['privacy_policy'],
             'public_offer' => ['public_offer'],
             'personal_data' => ['personal_data'],
+            'review_publication' => ['review_publication'],
+            'marketing_consent' => ['marketing_consent'],
+            'course_license' => ['course_license'],
         ];
     }
 
@@ -65,7 +68,7 @@ class LegalDocumentsTest extends TestCase
     {
         $this->get(route('legal.show', 'politika-konfidencialnosti'))
             ->assertOk()
-            ->assertSee('Политика в отношении обработки персональных данных')
+            ->assertSee('Политика конфиденциальности')
             ->assertSee('152-ФЗ');
     }
 
@@ -77,7 +80,7 @@ class LegalDocumentsTest extends TestCase
 
         $this->get(route('legal.show', 'personal'))
             ->assertOk()
-            ->assertSee('Оплата и возврат');
+            ->assertSee('Публичная оферта');
     }
 
     public function test_forms_expose_required_consent_checkboxes_with_document_links(): void
@@ -115,7 +118,31 @@ class LegalDocumentsTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee(route('legal.show', 'politika-konfidencialnosti'), false)
-            ->assertSee(route('legal.show', 'offer'), false);
+            ->assertSee(route('legal.show', 'offer'), false)
+            ->assertSee(route('legal.show', 'soglasie-na-publikaciyu-otzyva'), false)
+            ->assertSee(route('legal.show', 'soglasie-na-rassylku'), false)
+            ->assertSee(route('legal.show', 'licenziya-na-onlajn-kurs'), false);
+    }
+
+    public function test_forms_link_to_the_matching_consent_documents(): void
+    {
+        $this->get(route('reviews.index'))
+            ->assertOk()
+            ->assertSee(route('legal.show', 'soglasie-na-publikaciyu-otzyva'), false)
+            ->assertSee(route('legal.show', 'soglasie-na-rassylku'), false);
+
+        $this->get(route('contacts'))
+            ->assertOk()
+            ->assertSee(route('legal.show', 'politika-konfidencialnosti'), false)
+            ->assertSee(route('legal.show', 'soglasie-na-rassylku'), false);
+
+        $user = User::where('email', 'owner@korni.local')->firstOrFail();
+
+        $this->actingAs($user)
+            ->get(route('courses.show', 'paper-vine-basket-course'))
+            ->assertOk()
+            ->assertSee(route('legal.show', 'licenziya-na-onlajn-kurs'), false)
+            ->assertSee(route('legal.show', 'personal'), false);
     }
 
     public function test_owner_can_manage_legal_documents(): void
@@ -125,7 +152,7 @@ class LegalDocumentsTest extends TestCase
         $this->actingAs($owner)
             ->get('/admin/legal-documents')
             ->assertOk()
-            ->assertSee('Политика в отношении обработки персональных данных');
+            ->assertSee('Политика конфиденциальности');
     }
 
     public function test_manager_cannot_manage_legal_documents(): void

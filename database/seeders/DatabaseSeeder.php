@@ -11,11 +11,13 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        // Production-safe content: studio settings and catalogue.
-        // Правовые документы создаются вручную через админ-панель.
+        // Production-safe content: studio settings, catalogue and legal
+        // documents. Правовые документы можно редактировать в админ-панели,
+        // а сидер задаёт их исходные юридически значимые тексты.
         $this->call([
             SettingsSeeder::class,
             CatalogSeeder::class,
+            LegalDocumentsSeeder::class,
         ]);
 
         // Local-only demonstration data (synthetic profiles and reviews).
