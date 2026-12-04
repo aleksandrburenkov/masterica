@@ -9,6 +9,7 @@
         document.documentElement.classList.add('js');
     </script>
     @include('partials.seo')
+    @include('partials.json-ld')
 
     <link rel="icon" href="{{ asset('images/logo.png') }}" type="image/png">
     <link rel="preload" href="{{ asset('fonts/gothampro.woff2') }}" as="font" type="font/woff2" crossorigin>
@@ -40,7 +41,6 @@
     @include('partials.to-top')
     @include('partials.cookie-consent')
 
-    @include('partials.json-ld')
     @stack('structured')
     <script src="{{ asset('js/site/app.js') }}" defer></script>
     @stack('scripts')
