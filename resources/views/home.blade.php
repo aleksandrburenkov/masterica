@@ -5,26 +5,6 @@
 @section('meta_description', 'Бумажная лоза, канзаши, макраме, фоамиран и другие техники. Выбирайте занятие в студии или
     на выезде, записывайтесь онлайн.')
 
-    @push('structured')
-        <script type="application/ld+json">
-        {!! json_encode([
-            '@context' => 'https://schema.org',
-            '@type' => 'LocalBusiness',
-            'name' => setting('studio.name', 'Корни'),
-            'description' => setting('studio.og_description'),
-            'telephone' => setting('studio.phone'),
-            'address' => [
-                '@type' => 'PostalAddress',
-                'streetAddress' => setting('studio.address'),
-                'addressLocality' => setting('studio.city'),
-                'addressCountry' => 'RU',
-            ],
-            'openingHours' => setting('studio.hours'),
-            'url' => route('home'),
-        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
-    </script>
-    @endpush
-
 @section('content')
     <section class="hero hero--home">
         <div class="container">
@@ -37,11 +17,24 @@
                 </div>
                 <div class="hero__media" data-reveal="fade">
                     <img src="{{ asset('images/hero-masterclass.png') }}"
-                        alt="Занятие в творческой студии «{{ setting('studio.name', 'Корни') }}»" fetchpriority="high">
+                        alt="Занятие в творческой студии «{{ setting('studio.name', 'Корни') }}»"
+                        width="1119" height="630" decoding="async" fetchpriority="high">
                 </div>
             </div>
         </div>
     </section>
+
+    <x-tldr title="Кратко о студии">
+        <p>Арт-студия «{{ setting('studio.name', 'Корни') }}» в {{ setting('studio.city', 'Брянске') }} проводит
+            мастер-классы по бумажной лозе, канзаши, макраме, фоамирану и другим техникам — для детей и взрослых,
+            в студии и на выезде. Авторские работы можно купить в магазине, а техники освоить на онлайн-курсах.</p>
+        <ul>
+            <li><strong>Кому:</strong> детям и взрослым, группам от 4 до 60 человек.</li>
+            <li><strong>Формат:</strong> мастер-классы в студии, выездные занятия, онлайн-курсы.</li>
+            <li><strong>Адрес:</strong> {{ setting('studio.address') }}.</li>
+            <li><strong>Телефон:</strong> {{ setting('studio.phone') }}.</li>
+        </ul>
+    </x-tldr>
 
     <section class="section section--tight">
         <div class="container">
@@ -129,7 +122,8 @@
                 @php $master = $masters->first(); @endphp
                 @if ($master)
                     <div class="card master-card" data-reveal>
-                        <img src="{{ media_url($master->photo, 'images/photo-1.jpg') }}" alt="{{ $master->name }}">
+                        <img src="{{ media_url($master->photo, 'images/photo-1.jpg') }}" alt="{{ $master->name }}"
+                            width="400" height="250" loading="lazy" decoding="async">
                         <div>
                             <h3 style="margin-bottom:6px">{{ $master->name }}</h3>
                             <p class="lead-muted" style="margin-bottom:8px">{{ $master->title }}</p>

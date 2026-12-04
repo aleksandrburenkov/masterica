@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[Fillable([
     'technique_id', 'title', 'slug', 'sku', 'short_description', 'sizes', 'description',
     'price_cents', 'sale_price_cents', 'currency', 'image', 'gallery', 'sort', 'is_published',
-    'seo_title', 'seo_description',
+    'seo_title', 'seo_description', 'tldr', 'faq',
 ])]
 class Product extends Model
 {
@@ -31,6 +31,7 @@ class Product extends Model
             'price_cents' => 'integer',
             'sale_price_cents' => 'integer',
             'gallery' => 'array',
+            'faq' => 'array',
             'sort' => 'integer',
         ];
     }

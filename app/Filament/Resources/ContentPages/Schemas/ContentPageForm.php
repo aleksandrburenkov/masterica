@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\ContentPages\Schemas;
 
+use App\Filament\Support\SeoContentFields;
 use App\Filament\Support\SlugField;
 use App\Models\ContentPage;
 use Filament\Forms\Components\FileUpload;
@@ -33,6 +34,11 @@ class ContentPageForm
                 TextInput::make('seo_title')->label('SEO title')->maxLength(255),
                 Textarea::make('seo_description')->label('SEO description')->rows(2),
             ])->columns(2),
+
+            Section::make('Контент для ИИ и GEO')->schema([
+                SeoContentFields::tldr(),
+                SeoContentFields::faq(),
+            ]),
         ]);
     }
 }

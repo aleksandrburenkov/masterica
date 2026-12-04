@@ -1,20 +1,9 @@
 @props(['items' => []])
 
 @php
+    use App\Support\Seo\JsonLd;
+
     $all = array_merge([['label' => 'Главная', 'url' => route('home')]], $items);
-    $structured = [
-        '@context' => 'https://schema.org',
-        '@type' => 'BreadcrumbList',
-        'itemListElement' => [],
-    ];
-    foreach ($all as $i => $crumb) {
-        $structured['itemListElement'][] = [
-            '@type' => 'ListItem',
-            'position' => $i + 1,
-            'name' => $crumb['label'],
-            'item' => $crumb['url'] ?? null,
-        ];
-    }
 @endphp
 
 <nav class="breadcrumbs" aria-label="Хлебные крошки">
@@ -32,5 +21,5 @@
 </nav>
 
 @push('structured')
-    <script type="application/ld+json">{!! json_encode($structured, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+    {!! JsonLd::render(JsonLd::breadcrumbs($items)) !!}
 @endpush

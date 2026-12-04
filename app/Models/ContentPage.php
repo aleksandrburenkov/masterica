@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
 
 #[Fillable([
     'title', 'slug', 'type', 'excerpt', 'body', 'image', 'sort',
-    'is_published', 'seo_title', 'seo_description', 'published_at',
+    'is_published', 'seo_title', 'seo_description', 'published_at', 'tldr', 'faq',
 ])]
 class ContentPage extends Model
 {
@@ -21,6 +21,7 @@ class ContentPage extends Model
         return [
             'is_published' => 'boolean',
             'published_at' => 'datetime',
+            'faq' => 'array',
             'sort' => 'integer',
         ];
     }

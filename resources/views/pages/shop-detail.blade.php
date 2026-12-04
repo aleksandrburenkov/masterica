@@ -28,22 +28,7 @@
 @endif
 
 @push('structured')
-    <script type="application/ld+json">
-        {!! json_encode([
-            '@context' => 'https://schema.org',
-            '@type' => 'Product',
-            'name' => $product->title,
-            'description' => $product->short_description,
-            'image' => media_url($product->image, 'images/photo-1.jpg'),
-            'offers' => [
-                '@type' => 'Offer',
-                'price' => (string) ($product->minPriceCents() / 100),
-                'priceCurrency' => $product->currency,
-                'availability' => ($product->available_stock ?? max(0, $product->totalStock())) > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-                'url' => route('shop.show', $product->slug),
-            ],
-        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
-    </script>
+    {!! \App\Support\Seo\JsonLd::render(\App\Support\Seo\JsonLd::product($product)) !!}
 @endpush
 
 @section('content')
@@ -51,7 +36,8 @@
         <div class="container">
             <div class="detail">
                 <div class="detail__media">
-                    <img src="{{ media_url($product->image, 'images/photo-1.jpg') }}" alt="{{ $product->title }}" data-product-gallery-main>
+                    <img src="{{ media_url($product->image, 'images/photo-1.jpg') }}" alt="{{ $product->title }}"
+                        data-product-gallery-main decoding="async" fetchpriority="high">
 
                     @if ($gallery->isNotEmpty())
                         <div class="product-gallery product-gallery--{{ $galleryCount > 4 ? 'fill' : 'compact' }} product-gallery--count-{{ $galleryCount }}"
@@ -64,7 +50,7 @@
                                                 data-gallery-src="{{ media_url($image) }}"
                                                 data-gallery-alt="{{ $product->title }} — фото {{ $index + 1 }}"
                                                 aria-label="Показать фото {{ $index + 1 }}">
-                                                <img src="{{ media_url($image) }}" alt="" loading="lazy">
+                                                <img src="{{ media_url($image) }}" alt="" loading="lazy" decoding="async">
                                             </button>
                                         </div>
                                     @endforeach
@@ -135,6 +121,8 @@
             </div>
         </div>
     </section>
+
+    @include('partials.seo-content', ['model' => $product])
 
     @if ($related->isNotEmpty())
         <section class="section" style="background:rgba(255,255,255,.5)">

@@ -35,7 +35,7 @@
                             <div class="cart-item" data-cart-item data-variant-id="{{ $variant->id }}"
                                 data-cart-max="{{ $max }}">
                                 <img src="{{ media_url($item['product']->image, 'images/photo-1.jpg') }}"
-                                    alt="{{ $item['product']->title }}">
+                                    alt="{{ $item['product']->title }}" loading="lazy" decoding="async">
                                 <div>
                                     <div style="font-weight:700;color:var(--ink)"><a href="{{ route('shop.show', $item['product']->slug) }}">{{ $item['product']->title }}</a></div>
                                     <div class="muted" style="font-size:14px">{{ $variant->name }} · арт. {{ $variant->sku }}</div>

@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'level', 'age_min', 'age_max', 'duration_minutes', 'price_cents',
     'outreach_price_cents', 'included_participants', 'participant_surcharges', 'currency',
     'materials_included', 'format', 'image', 'sort', 'is_published',
-    'seo_title', 'seo_description',
+    'seo_title', 'seo_description', 'tldr', 'faq',
 ])]
 class Masterclass extends Model
 {
@@ -32,6 +32,7 @@ class Masterclass extends Model
             'outreach_price_cents' => 'integer',
             'included_participants' => 'integer',
             'participant_surcharges' => 'array',
+            'faq' => 'array',
             'sort' => 'integer',
         ];
     }

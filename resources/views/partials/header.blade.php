@@ -30,7 +30,7 @@
     <div class="container">
         <div class="header-top">
             <a class="brand" href="{{ route('home') }}" aria-label="{{ setting('studio.name', 'Корни') }} — на главную">
-                <img src="{{ asset('images/logo.png') }}"
+                <img src="{{ asset('images/logo.png') }}" width="142" height="121" decoding="async"
                     alt="Логотип арт-студии «{{ setting('studio.name', 'Корни') }}»">
                 {{-- <span class="brand__text">
                     <span class="brand__studio">Арт-студия</span>

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Products\Schemas;
 
+use App\Filament\Support\SeoContentFields;
 use App\Filament\Support\SkuField;
 use App\Filament\Support\SlugField;
 use App\Models\Product;
@@ -77,6 +78,10 @@ class ProductForm
                 TextInput::make('seo_title')->label('SEO title')->maxLength(255),
                 Textarea::make('seo_description')->label('SEO description')->rows(2),
             ])->columns(2)->columnSpanFull(),
+            Section::make('Контент для ИИ и GEO')->schema([
+                SeoContentFields::tldr(),
+                SeoContentFields::faq(),
+            ])->columnSpanFull(),
         ]);
     }
 }

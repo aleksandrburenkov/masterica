@@ -3,15 +3,21 @@
 namespace App\Providers;
 
 use App\Models\ContentPage;
+use App\Models\Course;
 use App\Models\LegalDocument;
+use App\Models\Masterclass;
 use App\Models\Order;
+use App\Models\Product;
+use App\Models\Review;
 use App\Models\User;
 use App\Notifications\AdminResetPasswordNotification;
 use App\Observers\ContentPageObserver;
 use App\Observers\LegalDocumentObserver;
 use App\Observers\OrderObserver;
+use App\Observers\SeoCacheObserver;
 use App\Observers\UserPasswordResetObserver;
 use App\Support\LegalDocuments;
+use App\Support\Seo\SeoManager;
 use Filament\Actions\Action;
 use Filament\Auth\Notifications\ResetPassword as FilamentResetPasswordNotification;
 use Filament\Forms\Components\DateTimePicker;
@@ -28,6 +34,10 @@ class AppServiceProvider extends ServiceProvider
         // Filament resolves the notification from the container in its password
         // reset page, so this replaces only the email content, not the flow.
         $this->app->bind(FilamentResetPasswordNotification::class, AdminResetPasswordNotification::class);
+
+        // Один экземпляр SEO-менеджера на запрос: шаблон и будущие помощники
+        // накапливают метаданные в общем объекте.
+        $this->app->singleton(SeoManager::class);
     }
 
     public function boot(): void
@@ -60,6 +70,11 @@ class AppServiceProvider extends ServiceProvider
         // материалами и правовыми документами при любом их изменении.
         ContentPage::observe(ContentPageObserver::class);
         LegalDocument::observe(LegalDocumentObserver::class);
+
+        // Любая правка публичного контента сбрасывает кэш sitemap.xml/llms.txt.
+        foreach ([Masterclass::class, Product::class, Course::class, ContentPage::class, LegalDocument::class, Review::class] as $model) {
+            $model::observe(SeoCacheObserver::class);
+        }
 
         // Reset links are one-time credentials: any change to an account's email
         // or password, as well as deletion, revokes all outstanding tokens.

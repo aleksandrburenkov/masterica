@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'master_id', 'technique_id', 'title', 'slug', 'short_description',
     'description', 'outcome', 'level', 'price_cents', 'currency',
     'access_days', 'image', 'sort', 'is_published', 'seo_title', 'seo_description',
+    'tldr', 'faq',
 ])]
 class Course extends Model
 {
@@ -24,6 +25,7 @@ class Course extends Model
             'is_published' => 'boolean',
             'price_cents' => 'integer',
             'access_days' => 'integer',
+            'faq' => 'array',
             'sort' => 'integer',
         ];
     }

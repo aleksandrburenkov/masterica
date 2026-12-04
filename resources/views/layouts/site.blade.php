@@ -8,19 +8,7 @@
     <script>
         document.documentElement.classList.add('js');
     </script>
-    <title>@yield('title', setting('studio.name', 'Корни') . ' — арт-студия в Брянске')</title>
-    <meta name="description" content="@yield('meta_description', setting('studio.og_description'))">
-    <meta name="robots" content="@yield('robots', 'index,follow')">
-    <link rel="canonical" href="@yield('canonical', url()->current())">
-
-    <meta property="og:type" content="@yield('og_type', 'website')">
-    <meta property="og:site_name" content="{{ setting('studio.name', 'Корни') }}">
-    <meta property="og:title" content="@yield('title', setting('studio.name', 'Корни'))">
-    <meta property="og:description" content="@yield('meta_description', setting('studio.og_description'))">
-    <meta property="og:url" content="@yield('canonical', url()->current())">
-    @hasSection('og_image')
-        <meta property="og:image" content="@yield('og_image')">
-    @endif
+    @include('partials.seo')
 
     <link rel="icon" href="{{ asset('images/logo.png') }}" type="image/png">
     <link rel="preload" href="{{ asset('fonts/gothampro.woff2') }}" as="font" type="font/woff2" crossorigin>
@@ -52,6 +40,7 @@
     @include('partials.to-top')
     @include('partials.cookie-consent')
 
+    @include('partials.json-ld')
     @stack('structured')
     <script src="{{ asset('js/site/app.js') }}" defer></script>
     @stack('scripts')

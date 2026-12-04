@@ -2,7 +2,8 @@
     <div class="container">
         <div class="footer-grid">
             <div class="footer-brand">
-                <img src="{{ asset('images/logo.png') }}" alt="Арт-студия «{{ setting('studio.name', 'Корни') }}»">
+                <img src="{{ asset('images/logo.png') }}" width="142" height="121" loading="lazy" decoding="async"
+                    alt="Арт-студия «{{ setting('studio.name', 'Корни') }}»">
                 <p>Творческие занятия и авторские работы в Брянске.</p>
             </div>
 

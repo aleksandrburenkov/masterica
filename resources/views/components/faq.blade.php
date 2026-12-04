@@ -1,5 +1,9 @@
 @props(['items' => []])
 
+@php
+    use App\Support\Seo\JsonLd;
+@endphp
+
 <div class="accordion">
     @foreach ($items as $item)
         <div class="faq-item">
@@ -13,3 +17,9 @@
         </div>
     @endforeach
 </div>
+
+@if (!empty($items))
+    @push('structured')
+        {!! JsonLd::render(JsonLd::faq($items)) !!}
+    @endpush
+@endif

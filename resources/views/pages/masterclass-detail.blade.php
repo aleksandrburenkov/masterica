@@ -13,22 +13,7 @@
 @endsection
 
 @push('structured')
-    <script type="application/ld+json">
-        {!! json_encode(array_filter([
-            '@context' => 'https://schema.org',
-            '@type' => 'Product',
-            'name' => $masterclass->title,
-            'description' => $masterclass->short_description,
-            'image' => media_url($masterclass->image, 'images/hero-masterclass.png'),
-            'offers' => [
-                '@type' => 'Offer',
-                'price' => (string) ($masterclass->price_cents / 100),
-                'priceCurrency' => $masterclass->currency,
-                'availability' => 'https://schema.org/InStock',
-                'url' => route('masterclasses.show', $masterclass->slug),
-            ],
-        ]), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
-    </script>
+    {!! \App\Support\Seo\JsonLd::render(\App\Support\Seo\JsonLd::masterclass($masterclass, $reviews)) !!}
 @endpush
 
 @section('content')
@@ -37,7 +22,8 @@
             <div class="detail">
                 <div>
                     <div class="detail__media">
-                        <img src="{{ media_url($masterclass->image, 'images/hero-masterclass.png') }}" alt="{{ $masterclass->title }}">
+                        <img src="{{ media_url($masterclass->image, 'images/hero-masterclass.png') }}" alt="{{ $masterclass->title }}"
+                            decoding="async" fetchpriority="high">
                     </div>
                 </div>
 
@@ -78,6 +64,11 @@
             </div>
         </div>
     </section>
+
+    @include('partials.seo-content', [
+        'model' => $masterclass,
+        'fallbackTldr' => $masterclass->title.' — мастер-класс в '.setting('studio.city', 'Брянске').' по технике «'.($masterclass->technique?->name ?? 'творчество').'». Длительность — '.$masterclass->durationLabel().', возраст '.$masterclass->ageLabel().', стоимость '.money($masterclass->price_cents).' за участника (материалы '.($masterclass->materials_included ? 'включены' : 'не включены').'). Адрес: '.setting('studio.address').'.',
+    ])
 
     <section class="section" style="background:rgba(255,255,255,.5)">
         <div class="container">

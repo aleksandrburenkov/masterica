@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\Setting;
+use App\Support\Seo\SeoCache;
 use Illuminate\Support\Facades\Cache;
 
 /**
@@ -62,5 +63,9 @@ class Settings
     {
         self::$memo = null;
         Cache::forget(self::CACHE_KEY);
+
+        // Настройки входят в JSON-LD и llms.txt — сбрасываем и их кэш.
+        SeoCache::flushGraph();
+        SeoCache::flushLlms();
     }
 }

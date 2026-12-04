@@ -12,16 +12,7 @@
 @endsection
 
 @push('structured')
-    <script type="application/ld+json">
-        {!! json_encode([
-            '@context' => 'https://schema.org',
-            '@type' => 'Article',
-            'headline' => $page->title,
-            'description' => $page->excerpt,
-            'datePublished' => optional($page->published_at)->toIso8601String(),
-            'author' => ['@type' => 'Organization', 'name' => setting('studio.name', 'Корни')],
-        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
-    </script>
+    {!! \App\Support\Seo\JsonLd::render(\App\Support\Seo\JsonLd::article($page)) !!}
 @endpush
 
 @section('content')
@@ -29,7 +20,8 @@
         <div class="container" style="max-width:900px">
             <article class="card">
                 @if ($page->image)
-                    <img src="{{ media_url($page->image) }}" alt="{{ $page->title }}" style="border-radius:var(--radius);margin-bottom:22px;aspect-ratio:16/9;object-fit:cover">
+                    <img src="{{ media_url($page->image) }}" alt="{{ $page->title }}" decoding="async"
+                        style="border-radius:var(--radius);margin-bottom:22px;aspect-ratio:16/9;object-fit:cover">
                 @endif
                 <span class="chip">{{ $page->type === 'guide' ? 'Руководство' : 'Материал' }}</span>
                 <h1 style="margin-top:12px">{{ $page->title }}</h1>
@@ -50,4 +42,6 @@
             @endif
         </div>
     </section>
+
+    @include('partials.seo-content', ['model' => $page])
 @endsection

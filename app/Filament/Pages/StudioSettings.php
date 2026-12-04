@@ -112,6 +112,10 @@ class StudioSettings extends Page
                 $component = $meta['textarea']
                     ? Textarea::make($name)->label($meta['label'])->rows(2)
                     : TextInput::make($name)->label($meta['label']);
+
+                if (! empty($meta['help'])) {
+                    $component->helperText($meta['help']);
+                }
             }
 
             match ($meta['group']) {
@@ -457,7 +461,7 @@ class StudioSettings extends Page
     /**
      * Field map: form field name => setting key and metadata.
      *
-     * @return array<string, array{key:string,label:string,group:string,type:string,textarea?:bool,money:bool,kind?:string}>
+     * @return array<string, array{key:string,label:string,group:string,type:string,textarea?:bool,money:bool,kind?:string,help?:?string}>
      */
     private static function fields(): array
     {
@@ -465,6 +469,7 @@ class StudioSettings extends Page
             'name' => ['studio.name', 'Название студии'],
             'tagline' => ['studio.tagline', 'Слоган'],
             'city' => ['studio.city', 'Город'],
+            'region' => ['studio.region', 'Регион'],
             'address' => ['studio.address', 'Адрес'],
             'phone' => ['studio.phone', 'Телефон'],
             'hours' => ['studio.hours', 'Часы работы'],
@@ -473,6 +478,14 @@ class StudioSettings extends Page
             'latitude' => ['studio.latitude', 'Широта на карте', false, 'latitude'],
             'longitude' => ['studio.longitude', 'Долгота на карте', false, 'longitude'],
             'map_zoom' => ['studio.map_zoom', 'Масштаб карты', false, 'zoom'],
+            'price_range' => ['studio.price_range', 'Диапазон цен (priceRange)'],
+            'area_served' => ['studio.area_served', 'Районы и города обслуживания', true, null, 'Через запятую: Брянск, Советский район, … Попадает в LocalBusiness.areaServed.'],
+            'opening_hours' => ['studio.opening_hours', 'График работы для разметки', true, null, 'Строка: дни|открытие|закрытие. Дни через запятую (Mo,Tu,We), каждый интервал — с новой строки.'],
+            'yandex_maps' => ['studio.yandex_maps', 'Ссылка на Яндекс Карты'],
+            'twogis' => ['studio.2gis', 'Ссылка на 2ГИС'],
+            'vk' => ['studio.vk', 'Ссылка на VK'],
+            'telegram' => ['studio.telegram', 'Ссылка на Telegram'],
+            'same_as' => ['studio.same_as', 'Дополнительные ссылки (sameAs)', true, null, 'По одной ссылке на строку.'],
             'og_description' => ['studio.og_description', 'Описание для SEO (OG)', true],
             'legal_note' => ['studio.legal_note', 'Примечание в футере', true],
 
@@ -499,6 +512,7 @@ class StudioSettings extends Page
                 'textarea' => (bool) ($info[2] ?? false),
                 'money' => str_ends_with($key, '_cents'),
                 'kind' => $info[3] ?? null,
+                'help' => $info[4] ?? null,
             ];
         }
 

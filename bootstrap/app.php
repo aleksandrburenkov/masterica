@@ -2,6 +2,7 @@
 
 use App\Console\Commands\ProcessReviewVideosCommand;
 use App\Exceptions\SlugMovedException;
+use App\Http\Middleware\CanonicalRedirect;
 use App\Http\Middleware\EnsurePageIsActive;
 use App\Http\Middleware\NoStorePrivate;
 use App\Http\Middleware\SecurityHeaders;
@@ -23,6 +24,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'no-store' => NoStorePrivate::class,
         ]);
+
+        // Канонизация публичных URL (www, https, слэш, index.php) до прочих
+        // обработчиков, чтобы редиректы уходили максимально рано.
+        $middleware->append(CanonicalRedirect::class);
 
         // Базовая защита ответов: CSP, HSTS, X-Frame-Options и др.
         // Глобально, чтобы покрыть и сайт, и админ-панель.

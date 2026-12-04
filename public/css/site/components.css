@@ -1591,3 +1591,62 @@ video.hero__video {
 .to-top:active {
     transform: translateY(0) scale(0.94);
 }
+
+/* --- Краткая выжимка (TL;DR) --- */
+.tldr {
+    padding: 8px var(--gutter) 4px;
+}
+.tldr__inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 22px 26px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--violet);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+}
+.tldr__title {
+    margin: 0 0 10px;
+    font-size: 20px;
+}
+.tldr__body p {
+    margin: 0 0 8px;
+}
+.tldr__body ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+}
+.tldr__body li {
+    margin-bottom: 4px;
+}
+
+/* --- Таблица сравнения --- */
+.table-wrap {
+    overflow-x: auto;
+    margin: 8px 0 20px;
+}
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+.comparison-table caption {
+    text-align: left;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+.comparison-table th,
+.comparison-table td {
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+.comparison-table thead th {
+    background: var(--bg-2);
+}
+.comparison-table tbody th {
+    font-weight: 600;
+    white-space: nowrap;
+}

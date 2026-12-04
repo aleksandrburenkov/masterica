@@ -10,6 +10,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\GeocodeController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LlmsController;
 use App\Http\Controllers\MasterclassController;
 use App\Http\Controllers\OutreachController;
 use App\Http\Controllers\PageController;
@@ -95,7 +96,13 @@ Route::get('/dokumenty/{document:slug}', [PageController::class, 'legal'])->name
 
 // SEO
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+Route::get('/sitemap-{part}.xml', [SitemapController::class, 'part'])
+    ->whereNumber('part')->name('sitemap.part');
 Route::get('/robots.txt', [RobotsController::class, 'index'])->name('robots');
+
+// GEO: текстовые базы знаний для LLM и ИИ-поисковиков.
+Route::get('/llms.txt', [LlmsController::class, 'short'])->name('llms');
+Route::get('/llms-full.txt', [LlmsController::class, 'full'])->name('llms.full');
 
 /*
 |--------------------------------------------------------------------------

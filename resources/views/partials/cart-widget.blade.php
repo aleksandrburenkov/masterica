@@ -33,7 +33,7 @@
                 @foreach ($cartState['items'] as $item)
                     <div class="cart-line" data-cart-variant="{{ $item['variant_id'] }}" data-cart-max="{{ $item['max'] }}">
                         <a class="cart-line__media" href="{{ $item['url'] }}">
-                            <img src="{{ $item['image'] }}" alt="" loading="lazy">
+                            <img src="{{ $item['image'] }}" alt="" loading="lazy" decoding="async">
                         </a>
                         <div class="cart-line__info">
                             <a class="cart-line__title" href="{{ $item['url'] }}">{{ $item['title'] }}</a>

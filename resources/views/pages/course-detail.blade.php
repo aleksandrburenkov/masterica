@@ -10,16 +10,7 @@
 @endsection
 
 @push('structured')
-    <script type="application/ld+json">
-        {!! json_encode([
-            '@context' => 'https://schema.org',
-            '@type' => 'Course',
-            'name' => $course->title,
-            'description' => $course->short_description,
-            'provider' => ['@type' => 'Organization', 'name' => setting('studio.name', 'Корни')],
-            'offers' => ['@type' => 'Offer', 'price' => (string) ($course->price_cents / 100), 'priceCurrency' => $course->currency, 'category' => 'Онлайн-курс'],
-        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
-    </script>
+    {!! \App\Support\Seo\JsonLd::render(\App\Support\Seo\JsonLd::course($course)) !!}
 @endpush
 
 @section('content')
@@ -27,7 +18,8 @@
         <div class="container">
             <div class="detail">
                 <div class="detail__media">
-                    <img src="{{ media_url($course->image, 'images/hero-masterclass.png') }}" alt="{{ $course->title }}">
+                    <img src="{{ media_url($course->image, 'images/hero-masterclass.png') }}" alt="{{ $course->title }}"
+                        decoding="async" fetchpriority="high">
                 </div>
 
                 <div data-reveal>
@@ -90,6 +82,8 @@
             </div>
         </div>
     </section>
+
+    @include('partials.seo-content', ['model' => $course])
 
     <section class="section" style="background:rgba(255,255,255,.5)">
         <div class="container">

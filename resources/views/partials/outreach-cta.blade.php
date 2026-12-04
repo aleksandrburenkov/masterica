@@ -25,7 +25,7 @@
                 </p>
                 <div class="cta-block__media" style="margin-top:20px">
                     <img src="{{ asset('images/illustration.png') }}" alt="Иллюстрация творческих материалов"
-                        loading="lazy">
+                        width="750" height="500" loading="lazy" decoding="async">
                 </div>
                 <div class="links">
                     <a href="{{ route('masterclasses.index') }}">Мастер-классы</a>

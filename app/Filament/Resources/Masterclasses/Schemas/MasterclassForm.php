@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Masterclasses\Schemas;
 
+use App\Filament\Support\SeoContentFields;
 use App\Filament\Support\SlugField;
 use App\Models\Masterclass;
 use Filament\Forms\Components\FileUpload;
@@ -66,6 +67,11 @@ class MasterclassForm
                 Textarea::make('seo_description')->label('SEO description')->rows(2),
                 TextInput::make('sort')->label('Порядок')->numeric()->default(0),
             ])->columns(2),
+
+            Section::make('Контент для ИИ и GEO')->schema([
+                SeoContentFields::tldr(),
+                SeoContentFields::faq(),
+            ]),
         ]);
     }
 
