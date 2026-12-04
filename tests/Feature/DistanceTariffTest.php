@@ -149,7 +149,7 @@ class DistanceTariffTest extends TestCase
             'surcharge_per_participant' => 50,
         ]);
 
-        $this->get('/admin/distance-tariffs')
+        $this->get('/system_portal/distance-tariffs')
             ->assertOk()
             ->assertSee('10–30 км');
     }

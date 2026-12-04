@@ -121,7 +121,7 @@ class ProductCreationTest extends TestCase
             'stock' => 3,
         ]);
 
-        $this->get('/admin/product-variants')->assertOk()->assertSee($product->sku);
+        $this->get('/system_portal/product-variants')->assertOk()->assertSee($product->sku);
     }
 
     public function test_sale_price_is_shown_as_the_main_price_with_struck_base(): void

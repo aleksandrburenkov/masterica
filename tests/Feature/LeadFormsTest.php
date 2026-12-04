@@ -446,12 +446,12 @@ class LeadFormsTest extends TestCase
         ]);
 
         $this->actingAs($owner)
-            ->get('/admin/bookings')
+            ->get('/system_portal/bookings')
             ->assertOk()
             ->assertSee($booking->number);
 
         $this->actingAs($owner)
-            ->get('/admin/contact-requests')
+            ->get('/system_portal/contact-requests')
             ->assertOk()
             ->assertSee('Проверка формы контактов');
     }
@@ -489,7 +489,7 @@ class LeadFormsTest extends TestCase
             'consent_data' => true,
         ]);
 
-        $html = $this->actingAs($owner)->get('/admin/contact-requests')
+        $html = $this->actingAs($owner)->get('/system_portal/contact-requests')
             ->assertOk()
             ->assertSee('fi-grouped-requests', false)
             ->getContent();

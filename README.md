@@ -190,11 +190,11 @@ HTML-письмо. Отправка выполняется сразу, синх�
 состав и сумма заказа, курс и срок доступа, статусы, согласия и т.п. Кнопка в
 письме ведёт на страницу редактирования именно этой записи в админке:
 
-- запись на мастер-класс — `/admin/bookings/{id}/edit`;
-- запрос мастер-класса и форма контактов — `/admin/contact-requests/{id}/edit`;
-- выездная заявка — `/admin/outreach-requests/{id}/edit`;
-- заявка на курс — `/admin/course-enrollments/{id}/edit`;
-- заказ — `/admin/orders/{id}/edit`.
+- запись на мастер-класс — `/system_portal/bookings/{id}/edit`;
+- запрос мастер-класса и форма контактов — `/system_portal/contact-requests/{id}/edit`;
+- выездная заявка — `/system_portal/outreach-requests/{id}/edit`;
+- заявка на курс — `/system_portal/course-enrollments/{id}/edit`;
+- заказ — `/system_portal/orders/{id}/edit`.
 
 Получатели определяются так:
 

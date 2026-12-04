@@ -193,7 +193,7 @@ class LegalDocumentsTest extends TestCase
         $owner = User::where('email', 'owner@korni.local')->firstOrFail();
 
         $this->actingAs($owner)
-            ->get('/admin/legal-documents')
+            ->get('/system_portal/legal-documents')
             ->assertOk()
             ->assertSee('Политика конфиденциальности')
             ->assertSee('Политика в отношении файлов cookie');
@@ -219,7 +219,7 @@ class LegalDocumentsTest extends TestCase
     {
         $manager = User::where('email', 'manager@korni.local')->firstOrFail();
 
-        $this->actingAs($manager)->get('/admin/legal-documents')->assertForbidden();
+        $this->actingAs($manager)->get('/system_portal/legal-documents')->assertForbidden();
     }
 
     public function test_saving_document_flushes_cache_and_updates_public_page(): void
@@ -256,7 +256,7 @@ class LegalDocumentsTest extends TestCase
     {
         $manager = User::where('email', 'manager@korni.local')->firstOrFail();
 
-        $this->actingAs($manager)->get('/admin')->assertOk();
+        $this->actingAs($manager)->get('/system_portal')->assertOk();
 
         $this->assertSame(UserRole::Manager, $manager->role);
     }

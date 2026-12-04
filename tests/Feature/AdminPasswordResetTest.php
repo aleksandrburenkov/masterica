@@ -36,7 +36,7 @@ class AdminPasswordResetTest extends TestCase
 
     public function test_admin_login_page_contains_forgot_password_link(): void
     {
-        $this->get('/admin/login')
+        $this->get('/system_portal/login')
             ->assertOk()
             ->assertSee('Забыли пароль?')
             ->assertSee(route('filament.admin.auth.password-reset.request'), false);
@@ -44,7 +44,7 @@ class AdminPasswordResetTest extends TestCase
 
     public function test_password_reset_request_page_loads(): void
     {
-        $this->get('/admin/password-reset/request')->assertOk();
+        $this->get('/system_portal/password-reset/request')->assertOk();
     }
 
     public function test_password_reset_notification_is_sent_without_a_queue_worker(): void
@@ -58,7 +58,7 @@ class AdminPasswordResetTest extends TestCase
     {
         $staff = $this->staff();
         $notification = app(AdminResetPasswordNotification::class, ['token' => 'test-token']);
-        $notification->url = 'http://masterica/admin/password-reset/reset/test-token';
+        $notification->url = 'http://masterica/system_portal/password-reset/reset/test-token';
 
         $html = (string) $notification->toMail($staff)->render();
 

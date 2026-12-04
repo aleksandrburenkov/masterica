@@ -12,7 +12,7 @@ class RobotsController extends Controller
             'User-agent: *',
             'Disallow: /kabinet',
             'Disallow: /oformlenie',
-            'Disallow: /admin',
+            'Disallow: /system_portal',
             'Disallow: /korzina',
             'Allow: /',
             '',

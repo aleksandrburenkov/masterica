@@ -150,7 +150,7 @@ class BookingTest extends TestCase
         $owner = User::factory()->create(['role' => UserRole::Owner]);
 
         $this->actingAs($owner)
-            ->get('/admin/bookings')
+            ->get('/system_portal/bookings')
             ->assertOk()
             ->assertSee('adult@example.com');
     }
@@ -169,7 +169,7 @@ class BookingTest extends TestCase
         $owner = User::factory()->create(['role' => UserRole::Owner]);
 
         $this->actingAs($owner)
-            ->get('/admin/bookings')
+            ->get('/system_portal/bookings')
             ->assertOk()
             ->assertSee('Мария Иванова')
             ->assertSee('maria@example.com');
@@ -375,7 +375,7 @@ class BookingTest extends TestCase
         $this->makeBooking($later, 'BK-LATER-0001');
         $this->makeBooking($earlier, 'BK-EARLIER-0001');
 
-        $html = $this->actingAs($owner)->get('/admin/bookings')
+        $html = $this->actingAs($owner)->get('/system_portal/bookings')
             ->assertOk()
             ->assertSee('fi-grouped-requests', false)
             ->getContent();

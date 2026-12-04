@@ -4,7 +4,7 @@
 
 Предполагается, что домен, SSL, PHP 8.3, SSH и доступ к MySQL уже настроены. Ниже — только то, что нужно для загрузки файлов, `public_html`, `.env` и двух вариантов базы: чистая БД и импорт существующей.
 
-**Стек:** Laravel 13, Filament 5, PHP 8.3, MySQL/MariaDB. Точка входа — `public/index.php`, админка — `/admin`.
+**Стек:** Laravel 13, Filament 5, PHP 8.3, MySQL/MariaDB. Точка входа — `public/index.php`, админка — `/system_portal`.
 
 ---
 
@@ -437,6 +437,8 @@ php8.3 artisan tinker
 );
 ```
 
+Вход в панель доступен по адресу `/system_portal/login`.
+
 Важно:
 
 - `CatalogSeeder` не полностью идемпотентен: повторный `db:seed` может создать дубликаты сессий/модулей/уроков. Сиды запускать **один раз**.
@@ -729,7 +731,7 @@ php8.3 artisan optimize:clear
 
 ```bash
 curl -I https://<DOMAIN>/
-curl -I https://<DOMAIN>/admin
+curl -I https://<DOMAIN>/system_portal
 curl -I https://<DOMAIN>/up
 curl -I https://<DOMAIN>/css/site/base.css
 curl -I https://<DOMAIN>/storage/<SAMPLE_MEDIA_PATH>
@@ -752,7 +754,7 @@ tail -n 100 storage/logs/laravel.log
 
 Проверить вручную:
 
-- вход в `/admin`;
+- вход в `/system_portal`;
 - загрузку изображения из админки;
 - форму заявки и письмо;
 - карту/геокодер;

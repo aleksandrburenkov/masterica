@@ -111,7 +111,7 @@ class RequestNotificationsTest extends TestCase
             return $mail->hasTo('owner@example.com')
                 && $mail->requestData->number === $request->number
                 && $mail->requestData->type === 'Обращение с сайта'
-                && str_contains($mail->requestData->adminUrl, '/admin/contact-requests/'.$request->id.'/edit')
+                && str_contains($mail->requestData->adminUrl, '/system_portal/contact-requests/'.$request->id.'/edit')
                 && str_contains($html, e($request->contact_name))
                 && str_contains($html, e($request->contact_email))
                 && str_contains($html, e($request->message))
@@ -136,7 +136,7 @@ class RequestNotificationsTest extends TestCase
         Mail::assertSent(NewRequestNotificationMail::class, function (NewRequestNotificationMail $mail): bool {
             return $mail->hasTo('owner@example.com')
                 && $mail->requestData->type === 'Запись на мастер-класс'
-                && str_contains($mail->requestData->adminUrl, '/admin/bookings/');
+                && str_contains($mail->requestData->adminUrl, '/system_portal/bookings/');
         });
     }
 
@@ -161,7 +161,7 @@ class RequestNotificationsTest extends TestCase
             return $mail->hasTo('owner@example.com')
                 && $mail->requestData->type === 'Заявка на выездной мастер-класс'
                 && $mail->requestData->number === $request->number
-                && str_contains($mail->requestData->adminUrl, '/admin/outreach-requests/'.$request->id.'/edit');
+                && str_contains($mail->requestData->adminUrl, '/system_portal/outreach-requests/'.$request->id.'/edit');
         });
     }
 
@@ -184,7 +184,7 @@ class RequestNotificationsTest extends TestCase
         Mail::assertSent(NewRequestNotificationMail::class, function (NewRequestNotificationMail $mail) use ($request): bool {
             return $mail->hasTo('owner@example.com')
                 && $mail->requestData->type === 'Запрос мастер-класса'
-                && str_contains($mail->requestData->adminUrl, '/admin/contact-requests/'.$request->id.'/edit')
+                && str_contains($mail->requestData->adminUrl, '/system_portal/contact-requests/'.$request->id.'/edit')
                 && $this->fieldValue($mail, 'Источник') === 'master-klassy';
         });
     }
@@ -213,7 +213,7 @@ class RequestNotificationsTest extends TestCase
                 && $mail->requestData->type === 'Запись на мастер-класс'
                 && $mail->requestData->number === $booking->number
                 && $this->fieldValue($mail, 'Источник') === '/o-studii'
-                && str_contains($mail->requestData->adminUrl, '/admin/bookings/'.$booking->id.'/edit');
+                && str_contains($mail->requestData->adminUrl, '/system_portal/bookings/'.$booking->id.'/edit');
         });
     }
 
@@ -239,7 +239,7 @@ class RequestNotificationsTest extends TestCase
                 && $mail->requestData->number === 'EN-'.str_pad((string) $enrollment->id, 6, '0', STR_PAD_LEFT)
                 && $this->fieldValue($mail, 'Курс') === $course->title
                 && $this->fieldValue($mail, 'Email пользователя') === 'student@example.com'
-                && str_contains($mail->requestData->adminUrl, '/admin/course-enrollments/'.$enrollment->id.'/edit');
+                && str_contains($mail->requestData->adminUrl, '/system_portal/course-enrollments/'.$enrollment->id.'/edit');
         });
     }
 
@@ -280,7 +280,7 @@ class RequestNotificationsTest extends TestCase
             return $mail->hasTo('owner@example.com')
                 && $mail->requestData->type === 'Заказ из магазина'
                 && $mail->requestData->number === $order->number
-                && str_contains($mail->requestData->adminUrl, '/admin/orders/'.$order->id.'/edit')
+                && str_contains($mail->requestData->adminUrl, '/system_portal/orders/'.$order->id.'/edit')
                 && str_contains($this->fieldValue($mail, 'Состав заказа'), $variant->product->title)
                 && $this->fieldValue($mail, 'Итого') !== '—';
         });
@@ -367,9 +367,9 @@ class RequestNotificationsTest extends TestCase
         $manager = $this->manager();
         $client = User::factory()->create(['role' => UserRole::Client]);
 
-        $this->actingAs($owner)->get('/admin/notification-recipients')->assertOk();
-        $this->actingAs($manager)->get('/admin/notification-recipients')->assertForbidden();
-        $this->actingAs($client)->get('/admin/notification-recipients')->assertForbidden();
+        $this->actingAs($owner)->get('/system_portal/notification-recipients')->assertOk();
+        $this->actingAs($manager)->get('/system_portal/notification-recipients')->assertForbidden();
+        $this->actingAs($client)->get('/system_portal/notification-recipients')->assertForbidden();
     }
 
     public function test_owner_can_add_and_delete_recipient_from_mailing_list(): void

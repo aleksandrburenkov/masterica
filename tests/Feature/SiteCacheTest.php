@@ -130,6 +130,6 @@ class SiteCacheTest extends TestCase
 
         $this->assertFalse(StudioSettings::canAccess());
 
-        $this->get('/admin/studio-settings')->assertForbidden();
+        $this->get('/system_portal/studio-settings')->assertForbidden();
     }
 }

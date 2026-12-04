@@ -49,14 +49,14 @@ class WorkshopSessionAutofillTest extends TestCase
             ->assertSee('fi-fo-date-time-picker-panel', false)
             ->assertDontSee('type="datetime-local"', false);
 
-        $this->get('/admin/workshop-sessions/create')
+        $this->get('/system_portal/workshop-sessions/create')
             ->assertOk()
             ->assertSee('css/admin-calendar.css', false)
             ->assertSee('js/admin-calendar.js', false)
             ->assertSee('fi-fo-date-time-picker-panel', false);
 
         // Глобальная настройка распространяется и на обычные DatePicker.
-        $this->get('/admin/outreach-requests/create')
+        $this->get('/system_portal/outreach-requests/create')
             ->assertOk()
             ->assertSee('fi-fo-date-time-picker-panel', false)
             ->assertDontSee('type="date"', false);
@@ -66,7 +66,7 @@ class WorkshopSessionAutofillTest extends TestCase
     {
         $today = today('Europe/Moscow')->startOfDay();
 
-        $this->get('/admin/workshop-sessions/create')
+        $this->get('/system_portal/workshop-sessions/create')
             ->assertOk()
             ->assertSee('x-ref="minDate"', false)
             ->assertSee('value="'.$today->format('Y-m-d H:i:s').'"', false);

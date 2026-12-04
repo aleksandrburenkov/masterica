@@ -60,8 +60,8 @@ class LegalDocumentAdminEditingTest extends TestCase
         $this->assertSame('politics', $record->slug);
 
         // Раньше при слаге с «/» редирект после создания вёл на
-        // /admin/legal-documents/{slug}/edit и Laravel отдавал 404.
-        $this->get('/admin/legal-documents/'.$record->getRouteKey().'/edit')
+        // /system_portal/legal-documents/{slug}/edit и Laravel отдавал 404.
+        $this->get('/system_portal/legal-documents/'.$record->getRouteKey().'/edit')
             ->assertOk();
     }
 
@@ -203,7 +203,7 @@ HTML;
         $record = LegalDocument::where('key', 'privacy_policy')->firstOrFail();
 
         $this->actingAs($owner)
-            ->get('/admin/legal-documents/'.$record->getRouteKey().'/edit')
+            ->get('/system_portal/legal-documents/'.$record->getRouteKey().'/edit')
             ->assertOk()
             ->assertSee('fi-fo-rich-editor', false)
             ->assertSee('fi-fo-rich-editor-content', false);

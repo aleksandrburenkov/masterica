@@ -18,7 +18,7 @@ class AdminSidebarTest extends TestCase
         $this->seed([SettingsSeeder::class, CatalogSeeder::class]);
         $this->actingAs(User::factory()->create(['role' => UserRole::Owner]));
 
-        $this->get('/admin')
+        $this->get('/system_portal')
             ->assertOk()
             ->assertSee('css/admin-sidebar.css', false)
             ->assertSee('js/admin-sidebar-scroll-lock.js', false);

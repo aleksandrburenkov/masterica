@@ -56,7 +56,7 @@ class AdminResourcesTest extends TestCase
     public function test_resource_index_pages_load(string $slug): void
     {
         $this->actingAs($this->owner())
-            ->get('/admin/'.$slug)
+            ->get('/system_portal/'.$slug)
             ->assertOk();
     }
 
@@ -87,7 +87,7 @@ class AdminResourcesTest extends TestCase
     public function test_resource_create_pages_load(string $slug): void
     {
         $this->actingAs($this->owner())
-            ->get('/admin/'.$slug.'/create')
+            ->get('/system_portal/'.$slug.'/create')
             ->assertOk();
     }
 
@@ -103,7 +103,7 @@ class AdminResourcesTest extends TestCase
     public function test_admin_layout_includes_mobile_adaptations(): void
     {
         $this->actingAs($this->owner())
-            ->get('/admin')
+            ->get('/system_portal')
             ->assertOk()
             ->assertSee('css/admin-mobile.css', false)
             ->assertSee('fi-sidebar-mobile-close', false);

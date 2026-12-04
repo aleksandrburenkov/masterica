@@ -35,7 +35,7 @@ class AdminPanelProvider extends PanelProvider
         return $panel
             ->default()
             ->id('admin')
-            ->path('admin')
+            ->path('system_portal')
             ->login(Login::class)
             ->passwordReset()
             ->brandName('Корни — панель студии')

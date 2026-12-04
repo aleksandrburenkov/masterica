@@ -102,7 +102,7 @@ class ProductGalleryTest extends TestCase
         $owner = User::where('email', 'owner@korni.local')->firstOrFail();
 
         $this->actingAs($owner)
-            ->get('/admin/products/create')
+            ->get('/system_portal/products/create')
             ->assertOk()
             ->assertSee('Карусель изображений товара')
             ->assertSee('(макс. 6 фото)', false)
