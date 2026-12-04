@@ -53,6 +53,14 @@ class AdminAccessTest extends TestCase
         $this->actingAs($client)->get('/system_portal/studio-settings')->assertForbidden();
     }
 
+    public function test_security_headers_are_sent_on_admin_panel(): void
+    {
+        $this->get('/system_portal/login')
+            ->assertOk()
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN')
+            ->assertHeader('Content-Security-Policy');
+    }
+
     /** @return array<string, array{string}> */
     public static function staffEmails(): array
     {

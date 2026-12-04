@@ -69,6 +69,23 @@ class PublicPagesTest extends TestCase
         $this->get(route('account.dashboard'))->assertRedirect(route('login'));
     }
 
+    public function test_security_headers_are_sent_on_public_pages(): void
+    {
+        $response = $this->get(route('home'));
+
+        $response->assertOk()
+            ->assertHeader('X-Content-Type-Options', 'nosniff')
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN')
+            ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
+            ->assertHeader('Permissions-Policy')
+            ->assertHeader('Content-Security-Policy');
+
+        // CSP должен разрешать источники карт и резервного геокодера.
+        $csp = (string) $response->headers->get('Content-Security-Policy');
+        $this->assertStringContainsString('https://yastatic.net', $csp);
+        $this->assertStringContainsString('https://nominatim.openstreetmap.org', $csp);
+    }
+
     public function test_private_pages_are_not_publicly_cacheable_and_not_indexed(): void
     {
         $user = User::where('email', 'demo@korni.local')->firstOrFail();
