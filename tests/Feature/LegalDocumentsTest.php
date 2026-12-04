@@ -36,6 +36,7 @@ class LegalDocumentsTest extends TestCase
             'review_publication' => ['review_publication'],
             'marketing_consent' => ['marketing_consent'],
             'course_license' => ['course_license'],
+            'cookies' => ['cookies'],
         ];
     }
 
@@ -124,6 +125,24 @@ class LegalDocumentsTest extends TestCase
             ->assertSee(route('legal.show', 'licenziya-na-onlajn-kurs'), false);
     }
 
+    public function test_cookie_consent_banner_is_rendered_with_policy_link(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('data-cookie-consent', false)
+            ->assertSee('data-cookie-accept', false)
+            ->assertSee(route('legal.show', 'politika-cookie'), false)
+            ->assertSee('файлов cookie', false);
+    }
+
+    public function test_cookie_policy_page_renders(): void
+    {
+        $this->get(route('legal.show', 'politika-cookie'))
+            ->assertOk()
+            ->assertSee('Политика в отношении файлов cookie')
+            ->assertSee('152-ФЗ');
+    }
+
     public function test_forms_link_to_the_matching_consent_documents(): void
     {
         $this->get(route('reviews.index'))
@@ -152,7 +171,24 @@ class LegalDocumentsTest extends TestCase
         $this->actingAs($owner)
             ->get('/admin/legal-documents')
             ->assertOk()
-            ->assertSee('Политика конфиденциальности');
+            ->assertSee('Политика конфиденциальности')
+            ->assertSee('Политика в отношении файлов cookie');
+    }
+
+    public function test_banner_hidden_state_follows_consent_cookie(): void
+    {
+        $hiddenMarker = 'Уведомление об использовании файлов cookie" hidden';
+
+        $this->get('/')
+            ->assertOk()
+            ->assertDontSee($hiddenMarker, false);
+
+        // withUnencryptedCookie сохраняется для последующих запросов в тесте,
+        // поэтому проверку с согласием выполняем последней.
+        $this->withUnencryptedCookie('cookie_consent', 'accepted')
+            ->get('/')
+            ->assertOk()
+            ->assertSee($hiddenMarker, false);
     }
 
     public function test_manager_cannot_manage_legal_documents(): void

@@ -5,6 +5,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <script>
+        document.documentElement.classList.add('js');
+    </script>
     <title>@yield('title', setting('studio.name', 'Корни') . ' — арт-студия в Брянске')</title>
     <meta name="description" content="@yield('meta_description', setting('studio.og_description'))">
     <meta name="robots" content="@yield('robots', 'index,follow')">
@@ -47,6 +50,7 @@
 
     @include('partials.footer')
     @include('partials.to-top')
+    @include('partials.cookie-consent')
 
     @stack('structured')
     <script src="{{ asset('js/site/app.js') }}" defer></script>

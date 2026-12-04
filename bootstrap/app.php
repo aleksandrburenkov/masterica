@@ -23,6 +23,13 @@ return Application::configure(basePath: dirname(__DIR__))
             'no-store' => NoStorePrivate::class,
         ]);
 
+        // Флаг согласия на cookie ставится из JavaScript и не шифруется,
+        // поэтому его нужно исключить из шифрования, чтобы сервер мог
+        // прочитать значение и не показывать баннер повторно.
+        $middleware->encryptCookies(except: [
+            'cookie_consent',
+        ]);
+
         // Неактивные страницы реестра показывают посетителю страницу
         // «на техническом обслуживании» вместо своего содержимого.
         $middleware->web(append: [

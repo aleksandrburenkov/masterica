@@ -27,6 +27,7 @@
         initHeaderCart();
         initCartPage();
         initStickyHeaderShadow();
+        initCookieConsent();
     });
 
     /* --- Кастомная стрелка выпадающего списка --- */
@@ -1957,6 +1958,68 @@
             escapeHtml(shopUrl) +
             '">Перейти в магазин</a>' +
             "</div>";
+    }
+
+    /* --- Уведомление об использовании файлов cookie --- */
+    function initCookieConsent() {
+        var banner = document.querySelector("[data-cookie-consent]");
+        if (!banner) return;
+
+        var COOKIE_NAME = "cookie_consent";
+        var COOKIE_VALUE = "accepted";
+        /* Срок хранения согласия — 30 дней (согласуется с Политикой cookie). */
+        var COOKIE_MAX_AGE = 60 * 60 * 24 * 30;
+        var HIDE_DURATION = 450;
+
+        function hasConsent() {
+            var parts = document.cookie ? document.cookie.split(";") : [];
+            for (var i = 0; i < parts.length; i++) {
+                var pair = parts[i].trim();
+                if (pair.indexOf(COOKIE_NAME + "=") === 0) {
+                    return pair.slice(COOKIE_NAME.length + 1) === COOKIE_VALUE;
+                }
+            }
+            return false;
+        }
+
+        function saveConsent() {
+            var cookie =
+                COOKIE_NAME +
+                "=" +
+                COOKIE_VALUE +
+                "; path=/; max-age=" +
+                COOKIE_MAX_AGE +
+                "; SameSite=Lax";
+            if (window.location.protocol === "https:") {
+                cookie += "; Secure";
+            }
+            document.cookie = cookie;
+        }
+
+        function hideBanner() {
+            banner.classList.remove("is-visible");
+            window.setTimeout(function () {
+                banner.hidden = true;
+            }, HIDE_DURATION);
+        }
+
+        if (hasConsent()) return;
+
+        banner.hidden = false;
+        /* Класс добавляем в следующем кадре, чтобы сработал плавный переход. */
+        window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(function () {
+                banner.classList.add("is-visible");
+            });
+        });
+
+        var accept = banner.querySelector("[data-cookie-accept]");
+        if (accept) {
+            accept.addEventListener("click", function () {
+                saveConsent();
+                hideBanner();
+            });
+        }
     }
 
     /* --- Тень шапки при прокрутке --- */
