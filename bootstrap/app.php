@@ -28,6 +28,22 @@ return Application::configure(basePath: dirname(__DIR__))
         // Глобально, чтобы покрыть и сайт, и админ-панель.
         $middleware->append(SecurityHeaders::class);
 
+        // Доверенные прокси: за прокси хостинга реальный IP приходит в
+        // X-Forwarded-For. Список задаётся в TRUSTED_PROXIES (через запятую),
+        // "*" доверяет всем прокси. Нужно, чтобы request()->ip() возвращал
+        // реальный IP клиента, иначе лимиты брутфорса/флуда не работают.
+        $trustedProxies = trim((string) env('TRUSTED_PROXIES', '*'));
+
+        $middleware->trustProxies(
+            at: $trustedProxies === '' || $trustedProxies === '*'
+                ? '*'
+                : array_values(array_filter(array_map('trim', explode(',', $trustedProxies)))),
+        );
+
+        // Доверяем только хостам приложения (APP_URL и его поддомены) —
+        // защита от подмены Host-заголовка и подстановки чужих ссылок.
+        $middleware->trustHosts();
+
         // Флаг согласия на cookie ставится из JavaScript и не шифруется,
         // поэтому его нужно исключить из шифрования, чтобы сервер мог
         // прочитать значение и не показывать баннер повторно.

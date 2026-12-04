@@ -136,4 +136,23 @@ class ProductGalleryTest extends TestCase
             ->assertHasFormErrors(['gallery'])
             ->assertSee('Превышен лимит загрузок фото');
     }
+
+    public function test_admin_rejects_svg_upload_for_product_image(): void
+    {
+        Storage::fake('public');
+
+        $owner = User::where('email', 'owner@korni.local')->firstOrFail();
+        $this->actingAs($owner);
+
+        Livewire::test(CreateProduct::class)
+            ->fillForm([
+                'title' => 'Товар с svg',
+                'slug' => 'product-with-svg',
+                'short_description' => 'Проверка запрета svg',
+                'price_cents' => 100,
+                'image' => UploadedFile::fake()->create('evil.svg', 5, 'image/svg+xml'),
+            ])
+            ->call('create')
+            ->assertHasFormErrors(['image']);
+    }
 }

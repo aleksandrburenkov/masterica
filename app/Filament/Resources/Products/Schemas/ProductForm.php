@@ -56,10 +56,12 @@ class ProductForm
                 Toggle::make('is_published')->label('Опубликовано')->default(true),
             ])->columns(3)->columnSpanFull(),
             Section::make('Изображения')->schema([
-                FileUpload::make('image')->label('Изображение')->image()->imagePreviewHeight('200')->disk('public')->visibility('public')->directory('products'),
+                FileUpload::make('image')->label('Изображение')->image()->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/gif'])->maxSize(5120)->imagePreviewHeight('200')->disk('public')->visibility('public')->directory('products'),
                 FileUpload::make('gallery')
                     ->label(new HtmlString('Карусель изображений товара <span style="color: #8b93a1; font-weight: 400;">(макс. 6 фото)</span>'))
                     ->image()
+                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp', 'image/gif'])
+                    ->maxSize(5120)
                     ->imagePreviewHeight('200')
                     ->multiple()
                     ->reorderable()
