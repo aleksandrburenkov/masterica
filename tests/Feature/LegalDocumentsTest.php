@@ -125,6 +125,30 @@ class LegalDocumentsTest extends TestCase
             ->assertSee(route('legal.show', 'licenziya-na-onlajn-kurs'), false);
     }
 
+    public function test_document_with_show_in_footer_disabled_is_hidden_from_footer_only(): void
+    {
+        $document = LegalDocument::where('key', 'public_offer')->firstOrFail();
+        $document->update(['show_in_footer' => false]);
+
+        $this->assertFalse($document->fresh()->show_in_footer);
+
+        // Ссылка исчезает из блока «Правовая информация» в подвале.
+        $this->get('/')
+            ->assertOk()
+            ->assertDontSee(route('legal.show', 'offer'), false);
+
+        // Страница документа остаётся доступной.
+        $this->get(route('legal.show', 'offer'))
+            ->assertOk()
+            ->assertSee('Пользовательское соглашение');
+
+        // Другие места вывода ссылок не затрагиваются: документ по-прежнему
+        // доступен из списка «Другие правовые документы» на странице другого документа.
+        $this->get(route('legal.show', 'politika-konfidencialnosti'))
+            ->assertOk()
+            ->assertSee(route('legal.show', 'offer'), false);
+    }
+
     public function test_cookie_consent_banner_is_rendered_with_policy_link(): void
     {
         $this->get('/')

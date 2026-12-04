@@ -33,7 +33,7 @@
 
             <div>
                 <h5>Правовая информация</h5>
-                @php($footerDocs = collect($legalDocuments ?? []))
+                @php($footerDocs = collect($legalDocuments ?? [])->filter(fn ($doc) => $doc->show_in_footer))
                 @if ($footerDocs->isNotEmpty())
                     <ul>
                         @foreach ($footerDocs as $doc)

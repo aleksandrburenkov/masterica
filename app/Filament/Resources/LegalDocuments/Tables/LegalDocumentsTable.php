@@ -20,6 +20,7 @@ class LegalDocumentsTable
                 TextColumn::make('version')->label('Редакция')->toggleable(),
                 TextColumn::make('effective_date')->label('В силе с')->date('d.m.Y')->toggleable(),
                 IconColumn::make('is_production_ready')->label('Production')->boolean(),
+                IconColumn::make('show_in_footer')->label('В подвале')->boolean()->toggleable(),
                 TextColumn::make('updated_at')->label('Обновлён')->dateTime('d.m.Y H:i')->sortable()->toggleable(isToggledHiddenByDefault: true),
             ])
             ->defaultSort('sort')

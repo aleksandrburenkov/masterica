@@ -89,6 +89,10 @@ class LegalDocumentForm
                     ->label('Готов к использованию в production')
                     ->helperText('Подтверждает, что текст является юридически значимым, а не черновиком.')
                     ->default(true),
+                Toggle::make('show_in_footer')
+                    ->label('Показывать в подвале сайта')
+                    ->helperText('Если выключено, ссылка на документ не выводится в блоке «Правовая информация». Страница документа и ссылки в формах остаются доступны.')
+                    ->default(true),
                 TextInput::make('sort')->label('Порядок')->numeric()->default(0),
             ])->columns(2),
         ]);

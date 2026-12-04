@@ -16,7 +16,7 @@ use Illuminate\Support\Str;
  */
 #[Fillable([
     'key', 'slug', 'title', 'lead', 'body', 'version',
-    'effective_date', 'is_production_ready', 'sort',
+    'effective_date', 'is_production_ready', 'show_in_footer', 'sort',
 ])]
 class LegalDocument extends Model
 {
@@ -27,6 +27,7 @@ class LegalDocument extends Model
         return [
             'effective_date' => 'date',
             'is_production_ready' => 'boolean',
+            'show_in_footer' => 'boolean',
             'sort' => 'integer',
         ];
     }
@@ -146,6 +147,16 @@ class LegalDocument extends Model
     public function scopeProductionReady($query)
     {
         return $query->where('is_production_ready', true);
+    }
+
+    /**
+     * Документы, выводимые в подвале сайта (блок «Правовая информация»).
+     * Управляется переключателем в админ-панели и не влияет на доступность
+     * страницы документа и ссылки в формах.
+     */
+    public function scopeInFooter($query)
+    {
+        return $query->where('show_in_footer', true);
     }
 
     public function sitePage(): MorphOne
