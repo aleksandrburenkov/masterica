@@ -287,6 +287,12 @@
     .site-header.menu-open .burger span:nth-child(3) {
         transform: translateY(-7px) rotate(-45deg);
     }
+    .site-header.menu-open .burger {
+        position: fixed;
+        top: calc(env(safe-area-inset-top, 0px) + 10px);
+        right: var(--gutter);
+        z-index: 3;
+    }
     .nav-links {
         position: fixed;
         top: 0;
@@ -718,6 +724,7 @@ video.hero__video {
     font-weight: 700;
     color: var(--ink);
     font-size: clamp(18px, 1.4vw, 23px);
+    white-space: nowrap;
 }
 .price small {
     color: var(--muted);
@@ -1564,4 +1571,23 @@ video.hero__video {
     .cookie-consent__actions .btn {
         width: 100%;
     }
+}
+
+/* --- Отклик на тап ---
+   Заменяет системную подсветку тапа. Круглые и «таблеточные» элементы мягко
+   сжимаются при нажатии — в том же ритме, что и hover-подъём элементов. */
+.icon-btn:active,
+.filter-pill:active,
+.to-top:active,
+.burger:active,
+.search-form button:active,
+.cart-widget__toggle:active,
+.cart-panel__close:active,
+.cart-line__remove:active,
+.password-toggle:active {
+    transform: scale(0.94);
+}
+
+.to-top:active {
+    transform: translateY(0) scale(0.94);
 }

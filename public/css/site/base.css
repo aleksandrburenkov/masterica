@@ -132,6 +132,9 @@
 
 html {
     scroll-behavior: smooth;
+    /* Отключаем системную синюю подсветку тапа (WebKit/Blink) и заменяем
+       её собственным откликом на нажатие — см. блок «Отклик на тап». */
+    -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -188,6 +191,11 @@ a {
 }
 a:hover {
     color: var(--accent);
+}
+/* Отклик на тап у текстовых ссылок: не сжимаем, чтобы не «дёргать»
+   строчную вёрстку, а лишь приглушаем на время нажатия. */
+a:not(.btn):active {
+    opacity: 0.7;
 }
 
 img {
@@ -328,7 +336,8 @@ ul.clean {
     filter: saturate(1.08);
 }
 .btn:active {
-    transform: translateY(0);
+    transform: translateY(0) scale(0.96);
+    box-shadow: 0 5px 14px rgba(83, 92, 230, 0.28);
 }
 
 .btn--ghost {
