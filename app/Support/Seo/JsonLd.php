@@ -29,6 +29,41 @@ class JsonLd
     }
 
     /**
+     * Speakable-разметка: указывает ассистентам, какие фрагменты страницы
+     * зачитывать вслух. Селекторы привязаны к существующей вёрстке — заголовку
+     * h1 и вводному абзацу (.lead / .lead-muted), без новых HTML-блоков.
+     */
+    public static function speakable(): array
+    {
+        return [
+            '@type' => 'SpeakableSpecification',
+            'cssSelector' => ['h1', '.lead', '.lead-muted'],
+        ];
+    }
+
+    /**
+     * Узел WebPage страницы: связывает страницу с сайтом и локальной
+     * сущностью и несёт speakable. Печатается в <head> для каждой страницы.
+     */
+    public static function webPage(string $name, ?string $description = null, ?string $url = null): array
+    {
+        $url ??= self::home();
+
+        return self::withoutNulls([
+            '@context' => 'https://schema.org',
+            '@type' => 'WebPage',
+            '@id' => $url.'#webpage',
+            'url' => $url,
+            'name' => $name,
+            'description' => $description,
+            'inLanguage' => 'ru-RU',
+            'isPartOf' => ['@id' => self::home().'#website'],
+            'about' => ['@id' => self::home().'#localbusiness'],
+            'speakable' => self::speakable(),
+        ]);
+    }
+
+    /**
      * Связка Organization + WebSite + LocalBusiness для всех страниц.
      */
     public static function siteGraph(): array
@@ -204,6 +239,7 @@ class JsonLd
             '@type' => 'Product',
             'name' => $product->title,
             'description' => $product->short_description,
+            'abstract' => $product->tldr,
             'image' => $image,
             'sku' => $product->sku,
             'brand' => [
@@ -220,6 +256,7 @@ class JsonLd
                 'url' => route('shop.show', $product->slug),
                 'seller' => ['@id' => self::home().'#organization'],
             ],
+            'speakable' => self::speakable(),
         ]);
     }
 
@@ -230,11 +267,13 @@ class JsonLd
             '@type' => 'Article',
             'headline' => $page->title,
             'description' => $page->excerpt,
+            'abstract' => $page->tldr,
             'image' => $page->image ? media_url($page->image) : null,
             'datePublished' => $page->published_at?->toIso8601String(),
             'author' => ['@id' => self::home().'#organization'],
             'publisher' => ['@id' => self::home().'#organization'],
             'mainEntityOfPage' => route('guides.show', $page->slug),
+            'speakable' => self::speakable(),
         ]);
     }
 
@@ -245,6 +284,7 @@ class JsonLd
             '@type' => 'Course',
             'name' => $course->title,
             'description' => $course->short_description ?: $course->description,
+            'abstract' => $course->tldr,
             'image' => media_url($course->image, 'images/hero-masterclass.png'),
             'provider' => ['@id' => self::home().'#organization'],
             'inLanguage' => 'ru-RU',
@@ -255,22 +295,25 @@ class JsonLd
                 'category' => 'Онлайн-курс',
                 'url' => route('courses.show', $course->slug),
             ],
+            'speakable' => self::speakable(),
         ]);
     }
 
     /**
      * Мастер-класс описываем как Product с предложением и агрегированным
-     * рейтингом из одобренных отзывов.
+     * рейтингом из одобренных отзывов. $abstract — выжимка (TL;DR): берётся из
+     * поля модели или из переданного шаблоном краткого описания.
      *
      * @param  Collection<int, Review>  $reviews
      */
-    public static function masterclass(Masterclass $masterclass, Collection $reviews): array
+    public static function masterclass(Masterclass $masterclass, Collection $reviews, ?string $abstract = null): array
     {
         $schema = [
             '@context' => 'https://schema.org',
             '@type' => 'Product',
             'name' => $masterclass->title,
             'description' => $masterclass->short_description,
+            'abstract' => $abstract ?: $masterclass->tldr,
             'image' => media_url($masterclass->image, 'images/hero-masterclass.png'),
             'category' => 'Мастер-класс',
             'offers' => [
@@ -281,6 +324,7 @@ class JsonLd
                 'url' => route('masterclasses.show', $masterclass->slug),
                 'seller' => ['@id' => self::home().'#organization'],
             ],
+            'speakable' => self::speakable(),
         ];
 
         $rating = self::aggregateRating($reviews->pluck('rating'));

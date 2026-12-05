@@ -9,6 +9,7 @@ use App\Models\Masterclass;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\Review;
+use App\Models\Technique;
 use App\Models\User;
 use App\Notifications\AdminResetPasswordNotification;
 use App\Observers\ContentPageObserver;
@@ -72,7 +73,9 @@ class AppServiceProvider extends ServiceProvider
         LegalDocument::observe(LegalDocumentObserver::class);
 
         // Любая правка публичного контента сбрасывает кэш sitemap.xml/llms.txt.
-        foreach ([Masterclass::class, Product::class, Course::class, ContentPage::class, LegalDocument::class, Review::class] as $model) {
+        // Technique входит в JSON-LD (knowsAbout) и llms-full, поэтому тоже
+        // участвует в инвалидации.
+        foreach ([Masterclass::class, Product::class, Course::class, ContentPage::class, Technique::class, LegalDocument::class, Review::class] as $model) {
             $model::observe(SeoCacheObserver::class);
         }
 

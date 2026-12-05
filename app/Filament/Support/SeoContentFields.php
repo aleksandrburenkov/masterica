@@ -17,7 +17,7 @@ class SeoContentFields
         return Textarea::make('tldr')
             ->label('Краткая выжимка (TL;DR)')
             ->rows(3)
-            ->helperText('Короткий ответ на вопрос «что это». Показывается в блоке «Кратко» и используется ИИ-поисковиками для цитирования.')
+            ->helperText('Короткий ответ на вопрос «что это». Не выводится на странице: уходит в JSON-LD (description/abstract + speakable), /llms-full.txt и Markdown-ответы для ИИ.')
             ->columnSpanFull();
     }
 
@@ -34,7 +34,7 @@ class SeoContentFields
             ->reorderable()
             ->collapsible()
             ->itemLabel(fn (array $state): ?string => $state['q'] ?? null)
-            ->helperText('Вопросы публикуются на странице и размещаются в микроразметке FAQPage.')
+            ->helperText('Не выводятся на странице: размещаются в микроразметке FAQPage в <head> и в /llms-full.txt.')
             ->columnSpanFull();
     }
 }

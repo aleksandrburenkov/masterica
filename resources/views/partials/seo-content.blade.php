@@ -1,26 +1,16 @@
+{{-- Скрытый AI-слой (GEO): контент из полей админки (TL;DR и FAQ) не выводится
+     в видимый DOM. TL;DR уходит в JSON-LD entity (description/abstract + speakable)
+     через app/Support/Seo/JsonLd.php, а FAQ — в схему FAQPage, которая печатается
+     в <head> через @stack('structured'). --}}
 @php
     /** @var \Illuminate\Database\Eloquent\Model|null $model */
     $model = $model ?? null;
 
-    $tldr = $model ? trim((string) ($model->tldr ?? '')) : '';
-    if ($tldr === '') {
-        $tldr = trim((string) ($fallbackTldr ?? ''));
-    }
-
     $faq = ($model && is_array($model->faq ?? null)) ? $model->faq : [];
 @endphp
 
-@if ($tldr !== '')
-    <x-tldr title="Кратко">
-        {!! nl2br(e($tldr)) !!}
-    </x-tldr>
-@endif
-
 @if (!empty($faq))
-    <section class="section section--tight">
-        <div class="container" style="max-width:900px">
-            <div class="section-head"><h2>Частые вопросы</h2></div>
-            <x-faq :items="$faq" />
-        </div>
-    </section>
+    @push('structured')
+        {!! \App\Support\Seo\JsonLd::render(\App\Support\Seo\JsonLd::faq($faq)) !!}
+    @endpush
 @endif

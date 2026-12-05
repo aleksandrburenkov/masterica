@@ -13,7 +13,11 @@
 @endsection
 
 @push('structured')
-    {!! \App\Support\Seo\JsonLd::render(\App\Support\Seo\JsonLd::masterclass($masterclass, $reviews)) !!}
+    {!! \App\Support\Seo\JsonLd::render(\App\Support\Seo\JsonLd::masterclass(
+        $masterclass,
+        $reviews,
+        $masterclass->tldr ?: ($masterclass->title.' — мастер-класс в '.setting('studio.city', 'Брянске').' по технике «'.($masterclass->technique?->name ?? 'творчество').'». Длительность — '.$masterclass->durationLabel().', возраст '.$masterclass->ageLabel().', стоимость '.money($masterclass->price_cents).' за участника (материалы '.($masterclass->materials_included ? 'включены' : 'не включены').'). Адрес: '.setting('studio.address').'.'),
+    )) !!}
 @endpush
 
 @section('content')
@@ -65,10 +69,7 @@
         </div>
     </section>
 
-    @include('partials.seo-content', [
-        'model' => $masterclass,
-        'fallbackTldr' => $masterclass->title.' — мастер-класс в '.setting('studio.city', 'Брянске').' по технике «'.($masterclass->technique?->name ?? 'творчество').'». Длительность — '.$masterclass->durationLabel().', возраст '.$masterclass->ageLabel().', стоимость '.money($masterclass->price_cents).' за участника (материалы '.($masterclass->materials_included ? 'включены' : 'не включены').'). Адрес: '.setting('studio.address').'.',
-    ])
+    @include('partials.seo-content', ['model' => $masterclass])
 
     <section class="section" style="background:rgba(255,255,255,.5)">
         <div class="container">

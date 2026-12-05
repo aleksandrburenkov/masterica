@@ -27,27 +27,6 @@
     <link rel="stylesheet" href="{{ asset('css/site/modules/studio-map.css') }}">
 @endpush
 
-@push('structured')
-    @php
-        $localBusiness = [
-            '@context' => 'https://schema.org',
-            '@type' => 'LocalBusiness',
-            'name' => $studioName,
-            'telephone' => setting('studio.phone'),
-            'address' => ['@type' => 'PostalAddress', 'streetAddress' => $studioAddress, 'addressLocality' => setting('studio.city'), 'addressCountry' => 'RU'],
-            'openingHours' => $studioHours,
-            'url' => route('contacts'),
-        ];
-
-        if (is_numeric($mapLat) && is_numeric($mapLng)) {
-            $localBusiness['geo'] = ['@type' => 'GeoCoordinates', 'latitude' => (float) $mapLat, 'longitude' => (float) $mapLng];
-        }
-    @endphp
-    <script type="application/ld+json">
-        {!! json_encode($localBusiness, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
-    </script>
-@endpush
-
 @section('content')
     <section class="section section--tight">
         <div class="container">

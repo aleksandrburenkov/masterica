@@ -9,18 +9,6 @@
 @endsection
 
 @push('structured')
-    <script type="application/ld+json">
-        {!! json_encode([
-            '@context' => 'https://schema.org',
-            '@type' => 'LocalBusiness',
-            'name' => setting('studio.name', 'Корни'),
-            'description' => 'Мастер-классы для детей и взрослых в Брянске',
-            'telephone' => setting('studio.phone'),
-            'address' => ['@type' => 'PostalAddress', 'streetAddress' => setting('studio.address'), 'addressLocality' => setting('studio.city'), 'addressCountry' => 'RU'],
-            'openingHours' => setting('studio.hours'),
-            'url' => route('masterclasses.bryansk'),
-        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
-    </script>
     @if ($sessions->isNotEmpty())
         <script type="application/ld+json">
             {!! json_encode(array_map(function ($session) {

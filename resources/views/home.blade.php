@@ -24,18 +24,6 @@
         </div>
     </section>
 
-    <x-tldr title="Кратко о студии">
-        <p>Арт-студия «{{ setting('studio.name', 'Корни') }}» в {{ setting('studio.city', 'Брянске') }} проводит
-            мастер-классы по бумажной лозе, канзаши, макраме, фоамирану и другим техникам — для детей и взрослых,
-            в студии и на выезде. Авторские работы можно купить в магазине, а техники освоить на онлайн-курсах.</p>
-        <ul>
-            <li><strong>Кому:</strong> детям и взрослым, группам от 4 до 60 человек.</li>
-            <li><strong>Формат:</strong> мастер-классы в студии, выездные занятия, онлайн-курсы.</li>
-            <li><strong>Адрес:</strong> {{ setting('studio.address') }}.</li>
-            <li><strong>Телефон:</strong> {{ setting('studio.phone') }}.</li>
-        </ul>
-    </x-tldr>
-
     <section class="section section--tight">
         <div class="container">
             <div class="section-head">

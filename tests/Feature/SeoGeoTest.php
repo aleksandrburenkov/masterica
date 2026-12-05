@@ -112,4 +112,88 @@ class SeoGeoTest extends TestCase
             ->assertSee('Фокинский район', false)
             ->assertSee('https://yandex.ru/maps/org/korni', false);
     }
+
+    public function test_jsonld_is_emitted_in_head_and_not_in_body(): void
+    {
+        foreach ([route('home'), route('masterclasses.show', 'basket')] as $url) {
+            $html = $this->get($url)->assertOk()->getContent();
+
+            $headEnd = strpos($html, '</head>');
+            $this->assertNotFalse($headEnd);
+
+            $head = substr($html, 0, $headEnd);
+            $body = substr($html, $headEnd);
+
+            $this->assertStringContainsString('application/ld+json', $head);
+            $this->assertStringContainsString('"SpeakableSpecification"', $head);
+            $this->assertStringNotContainsString('application/ld+json', $body);
+        }
+
+        // FAQ главной страницы (существующий блок) размещён в <head>.
+        $this->get(route('home'))->assertSee('"FAQPage"', false);
+    }
+
+    public function test_public_pages_have_no_visible_ge_blocks(): void
+    {
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertDontSee('class="tldr"', false)
+            ->assertDontSee('comparison-table', false);
+
+        $this->get(route('masterclasses.show', 'basket'))
+            ->assertOk()
+            ->assertDontSee('class="tldr"', false)
+            ->assertDontSee('comparison-table', false);
+    }
+
+    public function test_meta_tags_are_not_duplicated(): void
+    {
+        $html = $this->get(route('home'))->assertOk()->getContent();
+
+        $this->assertSame(1, substr_count($html, '<title>'));
+        $this->assertSame(1, substr_count($html, 'rel="canonical"'));
+        $this->assertSame(1, substr_count($html, 'name="description"'));
+        $this->assertSame(1, substr_count($html, 'name="robots"'));
+    }
+
+    public function test_contacts_does_not_duplicate_local_business(): void
+    {
+        $html = $this->get(route('contacts'))->assertOk()->getContent();
+
+        $this->assertSame(1, substr_count($html, '"LocalBusiness"'));
+    }
+
+    public function test_llms_full_contains_comparison_table_and_tldr(): void
+    {
+        Masterclass::where('slug', 'basket')->firstOrFail()->update([
+            'tldr' => 'Выжимка для llms-full проверки.',
+        ]);
+
+        $this->get('/llms-full.txt')
+            ->assertOk()
+            ->assertSee('## Сравнение форматов', false)
+            ->assertSee('Выжимка для llms-full проверки.', false);
+    }
+
+    public function test_canonical_redirect_normalizes_host_and_trailing_slash(): void
+    {
+        $this->get('http://www.masterica/kontakty/')
+            ->assertStatus(301)
+            ->assertRedirect('http://masterica/kontakty');
+    }
+
+    public function test_canonical_redirect_strips_index_php(): void
+    {
+        $this->get('http://masterica/index.php/kontakty')
+            ->assertStatus(301)
+            ->assertRedirect('http://masterica/kontakty');
+    }
+
+    public function test_seo_endpoints_bypass_canonical_redirect(): void
+    {
+        $this->get('/sitemap.xml')->assertOk();
+        $this->get('/robots.txt')->assertOk();
+        $this->get('/llms.txt')->assertOk();
+        $this->get('/llms-full.txt')->assertOk();
+    }
 }

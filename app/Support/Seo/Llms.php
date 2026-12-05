@@ -2,6 +2,7 @@
 
 namespace App\Support\Seo;
 
+use App\Models\ContentPage;
 use App\Models\Course;
 use App\Models\Masterclass;
 use App\Models\Product;
@@ -37,6 +38,10 @@ class Llms
         $lines[] = '# Арт-студия «'.$name.'»';
         $lines[] = '';
         $lines[] = '> '.(setting('studio.og_description') ?: 'Творческие мастер-классы и авторские работы.');
+        $lines[] = '';
+        $lines[] = 'Арт-студия «'.$name.'» в '.setting('studio.city', 'Брянске').' проводит мастер-классы по бумажной '
+            .'лозе, канзаши, макраме и другим техникам для детей и взрослых — в студии и на выезде. Есть онлайн-курсы '
+            .'и магазин авторских работ. Полная база знаний: '.route('llms.full');
         $lines[] = '';
         $lines[] = '## О студии';
         $lines[] = '- Город: '.setting('studio.city', 'Брянск');
@@ -83,19 +88,33 @@ class Llms
     private static function buildFull(): string
     {
         $name = setting('studio.name', 'Корни');
+        $city = setting('studio.city', 'Брянске');
         $lines = [];
 
         $lines[] = '# Арт-студия «'.$name.'» — расширенная база знаний';
         $lines[] = '';
         $lines[] = '> Полная информация о направлениях, мастер-классах, курсах, товарах и частых вопросах студии в '
-            .setting('studio.city', 'Брянске').'.';
+            .$city.'.';
+        $lines[] = '';
+
+        $lines[] = '## Кратко о студии (TL;DR)';
+        $lines[] = 'Арт-студия «'.$name.'» в '.$city.' проводит мастер-классы по бумажной лозе, канзаши, макраме, '
+            .'фоамирану и другим техникам — для детей и взрослых, в студии и на выезде. Авторские работы можно '
+            .'купить в магазине, а техники освоить на онлайн-курсах.';
+        $lines[] = '- Форматы: очный мастер-класс в студии, выездной мастер-класс, онлайн-курс, готовые авторские работы.';
+        $lines[] = '- Для кого: дети и взрослые, группы от 4 до 60 человек.';
+        $lines[] = '- Адрес: '.setting('studio.address').'. Телефон: '.setting('studio.phone').'.';
         $lines[] = '';
 
         $lines[] = '## О студии';
-        $lines[] = 'Арт-студия «'.$name.'» в '.setting('studio.city', 'Брянске')
+        $lines[] = 'Арт-студия «'.$name.'» в '.$city
             .' проводит творческие мастер-классы для детей и взрослых, продаёт авторские изделия ручной работы и '
             .'обучает техникам на онлайн-курсах. Адрес: '.setting('studio.address')
             .'. Телефон: '.setting('studio.phone').'. Часы работы: '.setting('studio.hours').'.';
+        $lines[] = '';
+
+        $lines[] = '## Сравнение форматов';
+        $lines = array_merge($lines, self::comparisonTable());
         $lines[] = '';
 
         $techniques = Technique::query()->active()->get();
@@ -115,6 +134,9 @@ class Llms
             $lines[] = '## Мастер-классы';
             foreach ($masterclasses as $masterclass) {
                 $lines[] = '### '.$masterclass->title.' — '.money($masterclass->price_cents).' за участника';
+                if ($masterclass->tldr) {
+                    $lines[] = '- Кратко (TL;DR): '.$masterclass->tldr;
+                }
                 $lines[] = '- Длительность: '.$masterclass->durationLabel();
                 $lines[] = '- Возраст: '.$masterclass->ageLabel();
                 $lines[] = '- Материалы: '.($masterclass->materials_included ? 'включены в стоимость' : 'не включены');
@@ -138,6 +160,9 @@ class Llms
                 if ($course->short_description) {
                     $lines[] = $course->short_description;
                 }
+                if ($course->tldr) {
+                    $lines[] = '- Кратко (TL;DR): '.$course->tldr;
+                }
                 if ($course->access_days) {
                     $lines[] = '- Доступ: '.$course->access_days.' дней';
                 }
@@ -151,6 +176,19 @@ class Llms
             $lines[] = '## Авторские работы (магазин)';
             foreach ($products as $product) {
                 $lines[] = '- '.$product->title.' — '.money($product->minPriceCents()).': '.route('shop.show', $product->slug);
+                if ($product->tldr) {
+                    $lines[] = '  Кратко (TL;DR): '.$product->tldr;
+                }
+            }
+            $lines[] = '';
+        }
+
+        $contentPages = ContentPage::query()->published()->active()->get();
+        if ($contentPages->isNotEmpty()) {
+            $lines[] = '## Полезные материалы';
+            foreach ($contentPages as $page) {
+                $summary = $page->tldr ?: $page->excerpt;
+                $lines[] = '- '.$page->title.($summary ? ': '.$summary : '').' — '.route('guides.show', $page->slug);
             }
             $lines[] = '';
         }
@@ -160,6 +198,17 @@ class Llms
             $lines[] = '**Вопрос:** '.$item['q'];
             $lines[] = '**Ответ:** '.$item['a'];
             $lines[] = '';
+        }
+
+        $entityFaqs = self::entityFaqs();
+        if ($entityFaqs !== []) {
+            $lines[] = '### Вопросы по конкретным разделам';
+            $lines[] = '';
+            foreach ($entityFaqs as $item) {
+                $lines[] = '**Вопрос ('.$item['source'].'):** '.$item['q'];
+                $lines[] = '**Ответ:** '.$item['a'];
+                $lines[] = '';
+            }
         }
 
         $reviews = Review::query()->published()->get();
@@ -191,6 +240,59 @@ class Llms
         }
 
         return implode("\n", $lines)."\n";
+    }
+
+    /**
+     * Сравнительная таблица форматов занятий в Markdown — LLM и «быстрые
+     * ответы» забирают её для прямых цитат.
+     *
+     * @return array<int, string>
+     */
+    private static function comparisonTable(): array
+    {
+        return [
+            '| Формат | Что это | Для кого | Как записаться | Страница |',
+            '| --- | --- | --- | --- | --- |',
+            '| Очный мастер-класс в Брянске | Групповое занятие в студии по адресу '.setting('studio.address').' | Дети и взрослые, небольшие группы | Выбрать дату и оформить запись онлайн | '.route('masterclasses.index').' |',
+            '| Выездной мастер-класс | Занятие по месту заказчика: праздник, школа, детский сад, компания | Группы от 4 до 60 человек | Рассчитать стоимость и оставить запрос | '.route('outreach.index').' |',
+            '| Онлайн-курс | Записанные уроки по техникам с доступом на срок | Самостоятельное обучение в своём темпе | Получить доступ на странице курса | '.route('courses.index').' |',
+            '| Готовые авторские работы | Изделия ручной работы из магазина | Подарок или декор интерьера | Добавить в корзину и оформить заказ | '.route('shop.index').' |',
+        ];
+    }
+
+    /**
+     * FAQ из полей админки карточек мастер-классов, курсов, товаров и
+     * материалов — дополняет сайтовый FAQ в /llms-full.txt.
+     *
+     * @return array<int, array{q: string, a: string, source: string}>
+     */
+    private static function entityFaqs(): array
+    {
+        $items = [];
+
+        $groups = [
+            Masterclass::query()->published()->get(),
+            Course::query()->published()->get(),
+            Product::query()->published()->get(),
+            ContentPage::query()->published()->active()->get(),
+        ];
+
+        foreach ($groups as $group) {
+            foreach ($group as $model) {
+                foreach ((array) ($model->faq ?? []) as $qa) {
+                    $question = trim((string) ($qa['q'] ?? ''));
+                    $answer = trim((string) ($qa['a'] ?? ''));
+
+                    if ($question === '' || $answer === '') {
+                        continue;
+                    }
+
+                    $items[] = ['q' => $question, 'a' => $answer, 'source' => (string) $model->title];
+                }
+            }
+        }
+
+        return $items;
     }
 
     /**
