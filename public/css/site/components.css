@@ -21,31 +21,52 @@
 .brand {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: clamp(12px, 0.75vw, 19px);
     color: var(--ink);
 }
-.brand img {
+.brand__mark {
+    display: block;
+    flex: none;
     height: clamp(80px, 5vw, 130px);
-    /* height: clamp(44px, 4vw, 80px); */
     width: auto;
+    aspect-ratio: 112 / 125;
 }
 .brand__text {
     display: flex;
     flex-direction: column;
-    line-height: 1.05;
+    align-items: flex-start;
+    line-height: 1;
+    transform: translateY(11px);
 }
 .brand__studio {
-    font-size: 11px;
-    letter-spacing: 0.28em;
+    margin-top: 10px;
+    font-family: "Montserrat", "Gotham Pro", "Segoe UI", sans-serif;
+
+    font-size: 19px;
+    line-height: 1;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
-    color: var(--violet);
-    font-weight: 700;
+    color: #6f6f6f;
+    font-weight: 300;
 }
 .brand__name {
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: 26px;
+    font-family: "Cormorant Infant", Georgia, serif;
+    font-weight: 500;
+    /* font-size: clamp(30px, 1.92vw, 50px); */
+    font-size: 50px;
+    line-height: 0.95;
     color: var(--ink);
+    letter-spacing: 0;
+    text-decoration: underline;
+    text-decoration-color: #772f1e;
+    text-decoration-thickness: max(1px, 0.02em);
+    text-underline-offset: 0.16em;
+    text-decoration-skip-ink: auto;
+}
+@media (max-width: 560px) {
+    .brand__text {
+        display: none;
+    }
 }
 
 .header-actions {
@@ -1164,8 +1185,9 @@ video.hero__video {
 .footer-grid a:hover {
     color: var(--accent);
 }
-.footer-brand img {
+.footer-brand .logo-mark {
     height: 130px;
+    width: auto;
     margin-bottom: 14px;
 }
 .footer-brand p {

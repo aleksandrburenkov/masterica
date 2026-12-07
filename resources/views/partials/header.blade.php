@@ -1,4 +1,6 @@
 @php
+    $brandName = setting('studio.short_name', 'Корни');
+
     $navItems = [
         ['label' => 'О нас', 'route' => 'about'],
         ['label' => 'Как проходят занятия', 'route' => 'how-classes-work'],
@@ -29,13 +31,12 @@
 <header class="site-header" data-header>
     <div class="container">
         <div class="header-top">
-            <a class="brand" href="{{ route('home') }}" aria-label="{{ setting('studio.name', 'Корни') }} — на главную">
-                <img src="{{ asset('images/logo.png') }}" width="142" height="121" decoding="async"
-                    alt="Логотип арт-студии «{{ setting('studio.name', 'Корни') }}»">
-                {{-- <span class="brand__text">
+            <a class="brand" href="{{ route('home') }}" aria-label="Арт-студия «{{ $brandName }}» — на главную">
+                <x-logo-mark class="brand__mark" aria-hidden="true" focusable="false" />
+                <span class="brand__text">
+                    <span class="brand__name">{{ $brandName }}</span>
                     <span class="brand__studio">Арт-студия</span>
-                    <span class="brand__name">{{ setting('studio.name', 'Корни') }}</span>
-                </span> --}}
+                </span>
             </a>
 
             <div class="header-actions">
